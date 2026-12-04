@@ -1,0 +1,290 @@
+{
+ "slug": "como-a-ia-funciona",
+ "titulo": "Como a IA Funciona",
+ "horas": 20,
+ "nivel": "Intermediário",
+ "resumo": "Dados, aprendizado de máquina, algoritmos, redes neurais e justiça dos sistemas, explicados com exemplos da escola e da horta.",
+ "para_quem": [
+  "Estudantes do 8º ano ao ensino médio curiosos sobre tecnologia",
+  "Quem já fez o IA do Zero e quer entender o que acontece por dentro",
+  "Professores que querem explicar IA sem mistério"
+ ],
+ "aulas_gratis": [
+  "m1l1",
+  "m1l2"
+ ],
+ "modulos": [
+  {
+   "numero": 1,
+   "titulo": "Da pergunta aos dados",
+   "descricao": "Todo sistema de IA começa com uma pergunta e uma tabela. Aqui você aprende a separar entrada, saída, atributo e rótulo, e a cuidar dos dados desde o início.",
+   "horas": 3,
+   "licoes": [
+    "m1l1",
+    "m1l2",
+    "m1l3",
+    "m1l4",
+    "m1l5"
+   ],
+   "missao_titulo": "Meu primeiro mapa de dados",
+   "n_questoes": 10
+  },
+  {
+   "numero": 2,
+   "titulo": "Como as máquinas aprendem",
+   "descricao": "Supervisionado, não supervisionado e por reforço: três jeitos de aprender. E a pergunta mais importante: o modelo aprendeu ou só decorou?",
+   "horas": 3,
+   "licoes": [
+    "m2l1",
+    "m2l2",
+    "m2l3",
+    "m2l4",
+    "m2l5"
+   ],
+   "missao_titulo": "Três formas de aprender",
+   "n_questoes": 10
+  },
+  {
+   "numero": 3,
+   "titulo": "Algoritmos em ação",
+   "descricao": "Classificação, regressão, árvores de decisão e recomendadores. Você vai reconhecer cada tipo pelo que ele entrega e aprender a desconfiar de resultados bons demais.",
+   "horas": 3,
+   "licoes": [
+    "m3l1",
+    "m3l2",
+    "m3l3",
+    "m3l4",
+    "m3l5"
+   ],
+   "missao_titulo": "Qual algoritmo escolher?",
+   "n_questoes": 10
+  },
+  {
+   "numero": 4,
+   "titulo": "Redes neurais e linguagem",
+   "descricao": "Neurônios artificiais, camadas, tokens e janela de contexto. Entenda como os modelos de linguagem geram texto e por que podem inventar informações.",
+   "horas": 4,
+   "licoes": [
+    "m4l1",
+    "m4l2",
+    "m4l3",
+    "m4l4",
+    "m4l5"
+   ],
+   "missao_titulo": "Por dentro da resposta",
+   "n_questoes": 10
+  },
+  {
+   "numero": 5,
+   "titulo": "Medição, erros e justiça",
+   "descricao": "Acurácia, precisão, revocação, falsos positivos e negativos. E como verificar se um sistema erra mais com alguns grupos do que com outros.",
+   "horas": 3,
+   "licoes": [
+    "m5l1",
+    "m5l2",
+    "m5l3",
+    "m5l4",
+    "m5l5"
+   ],
+   "missao_titulo": "Auditoria do classificador",
+   "n_questoes": 10
+  },
+  {
+   "numero": 6,
+   "titulo": "Projeto prático guiado",
+   "descricao": "Você vai planejar, testar e apresentar um protótipo simples de sistema de IA, com dados fictícios e muita honestidade sobre o que ele faz e o que não faz.",
+   "horas": 4,
+   "licoes": [
+    "m6l1",
+    "m6l2",
+    "m6l3",
+    "m6l4",
+    "m6l5"
+   ],
+   "missao_titulo": "Feira de IA segura",
+   "n_questoes": 10
+  }
+ ],
+ "licoes": [
+  {
+   "id": "m1l1",
+   "modulo": 1,
+   "numero": 1,
+   "titulo": "Toda IA começa com uma pergunta"
+  },
+  {
+   "id": "m1l2",
+   "modulo": 1,
+   "numero": 2,
+   "titulo": "Entradas, saídas e atributos"
+  },
+  {
+   "id": "m1l3",
+   "modulo": 1,
+   "numero": 3,
+   "titulo": "Rótulos e exemplos"
+  },
+  {
+   "id": "m1l4",
+   "modulo": 1,
+   "numero": 4,
+   "titulo": "Dados em tabela e dados livres"
+  },
+  {
+   "id": "m1l5",
+   "modulo": 1,
+   "numero": 5,
+   "titulo": "Cuidar dos dados desde o começo"
+  },
+  {
+   "id": "m2l1",
+   "modulo": 2,
+   "numero": 1,
+   "titulo": "Regra fixa ou modelo treinado?"
+  },
+  {
+   "id": "m2l2",
+   "modulo": 2,
+   "numero": 2,
+   "titulo": "Aprendizado supervisionado"
+  },
+  {
+   "id": "m2l3",
+   "modulo": 2,
+   "numero": 3,
+   "titulo": "Agrupar sem rótulos"
+  },
+  {
+   "id": "m2l4",
+   "modulo": 2,
+   "numero": 4,
+   "titulo": "Aprender por recompensa"
+  },
+  {
+   "id": "m2l5",
+   "modulo": 2,
+   "numero": 5,
+   "titulo": "Aprendeu ou decorou?"
+  },
+  {
+   "id": "m3l1",
+   "modulo": 3,
+   "numero": 1,
+   "titulo": "Classificar ou estimar?"
+  },
+  {
+   "id": "m3l2",
+   "modulo": 3,
+   "numero": 2,
+   "titulo": "Árvores de decisão"
+  },
+  {
+   "id": "m3l3",
+   "modulo": 3,
+   "numero": 3,
+   "titulo": "Sobreajuste e subajuste"
+  },
+  {
+   "id": "m3l4",
+   "modulo": 3,
+   "numero": 4,
+   "titulo": "Recomendadores"
+  },
+  {
+   "id": "m3l5",
+   "modulo": 3,
+   "numero": 5,
+   "titulo": "Escore não é certeza"
+  },
+  {
+   "id": "m4l1",
+   "modulo": 4,
+   "numero": 1,
+   "titulo": "O neurônio artificial"
+  },
+  {
+   "id": "m4l2",
+   "modulo": 4,
+   "numero": 2,
+   "titulo": "Camadas e redes profundas"
+  },
+  {
+   "id": "m4l3",
+   "modulo": 4,
+   "numero": 3,
+   "titulo": "Redes que enxergam"
+  },
+  {
+   "id": "m4l4",
+   "modulo": 4,
+   "numero": 4,
+   "titulo": "Tokens e janela de contexto"
+  },
+  {
+   "id": "m4l5",
+   "modulo": 4,
+   "numero": 5,
+   "titulo": "Por que a IA inventa"
+  },
+  {
+   "id": "m5l1",
+   "modulo": 5,
+   "numero": 1,
+   "titulo": "Acurácia e suas armadilhas"
+  },
+  {
+   "id": "m5l2",
+   "modulo": 5,
+   "numero": 2,
+   "titulo": "Falsos positivos e falsos negativos"
+  },
+  {
+   "id": "m5l3",
+   "modulo": 5,
+   "numero": 3,
+   "titulo": "Precisão e revocação"
+  },
+  {
+   "id": "m5l4",
+   "modulo": 5,
+   "numero": 4,
+   "titulo": "Erros que não são iguais para todos"
+  },
+  {
+   "id": "m5l5",
+   "modulo": 5,
+   "numero": 5,
+   "titulo": "Explicar, revisar e contestar"
+  },
+  {
+   "id": "m6l1",
+   "modulo": 6,
+   "numero": 1,
+   "titulo": "Definir antes de construir"
+  },
+  {
+   "id": "m6l2",
+   "modulo": 6,
+   "numero": 2,
+   "titulo": "Dados de demonstração"
+  },
+  {
+   "id": "m6l3",
+   "modulo": 6,
+   "numero": 3,
+   "titulo": "Regra simples ou modelo complexo?"
+  },
+  {
+   "id": "m6l4",
+   "modulo": 6,
+   "numero": 4,
+   "titulo": "Testar e registrar erros"
+  },
+  {
+   "id": "m6l5",
+   "modulo": 6,
+   "numero": 5,
+   "titulo": "Apresentar com honestidade"
+  }
+ ]
+}

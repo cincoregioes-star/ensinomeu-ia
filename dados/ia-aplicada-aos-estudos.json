@@ -1,0 +1,290 @@
+{
+ "slug": "ia-aplicada-aos-estudos",
+ "titulo": "IA Aplicada aos Estudos",
+ "horas": 20,
+ "nivel": "Iniciante",
+ "resumo": "Plano de estudos, tutor com IA, resumos, fontes, revisão espaçada e simulados: estudar melhor com IA, sem colar.",
+ "para_quem": [
+  "Estudantes do 6º ano ao ensino médio e quem vai fazer o ENEM",
+  "Quem quer estudar melhor com IA, sem colar",
+  "Pais que querem acompanhar o estudo dos filhos"
+ ],
+ "aulas_gratis": [
+  "m1l1",
+  "m1l2"
+ ],
+ "modulos": [
+  {
+   "numero": 1,
+   "titulo": "Planejamento e diagnóstico do estudo",
+   "descricao": "Antes de estudar mais, estude melhor: metas verificáveis, diagnóstico sem consulta e um plano que cabe na sua rotina.",
+   "horas": 3,
+   "licoes": [
+    "m1l1",
+    "m1l2",
+    "m1l3",
+    "m1l4",
+    "m1l5"
+   ],
+   "missao_titulo": "Mapa do meu estudo",
+   "n_questoes": 10
+  },
+  {
+   "numero": 2,
+   "titulo": "Tutor com IA e aprendizagem ativa",
+   "descricao": "Como transformar a IA em um tutor que faz perguntas, dá pistas e ajuda você a pensar, em vez de entregar respostas prontas.",
+   "horas": 4,
+   "licoes": [
+    "m2l1",
+    "m2l2",
+    "m2l3",
+    "m2l4",
+    "m2l5"
+   ],
+   "missao_titulo": "Conversa que ensina",
+   "n_questoes": 10
+  },
+  {
+   "numero": 3,
+   "titulo": "Resumos, pesquisas e fontes",
+   "descricao": "Resumir sem distorcer, montar mapas mentais, comparar fontes e citar corretamente, sem cair em referências inventadas.",
+   "horas": 3,
+   "licoes": [
+    "m3l1",
+    "m3l2",
+    "m3l3",
+    "m3l4",
+    "m3l5"
+   ],
+   "missao_titulo": "Pesquisa com rastreabilidade",
+   "n_questoes": 10
+  },
+  {
+   "numero": 4,
+   "titulo": "Exercícios, revisão e simulados",
+   "descricao": "Prática de recuperação, revisão espaçada e simulados bem feitos: as técnicas com mais evidência para aprender de verdade.",
+   "horas": 4,
+   "licoes": [
+    "m4l1",
+    "m4l2",
+    "m4l3",
+    "m4l4",
+    "m4l5"
+   ],
+   "missao_titulo": "Laboratório do simulado",
+   "n_questoes": 10
+  },
+  {
+   "numero": 5,
+   "titulo": "Organização, inclusão e segurança",
+   "descricao": "Estudar com acessibilidade, com pouca internet e com segurança: materiais que funcionam para todos e dados protegidos.",
+   "horas": 3,
+   "licoes": [
+    "m5l1",
+    "m5l2",
+    "m5l3",
+    "m5l4",
+    "m5l5"
+   ],
+   "missao_titulo": "Estudo para todos",
+   "n_questoes": 10
+  },
+  {
+   "numero": 6,
+   "titulo": "Projetos, autonomia e avaliação",
+   "descricao": "Projetos de estudo com IA em que a autoria é sua, avaliados com critérios claros e relatados com honestidade.",
+   "horas": 3,
+   "licoes": [
+    "m6l1",
+    "m6l2",
+    "m6l3",
+    "m6l4",
+    "m6l5"
+   ],
+   "missao_titulo": "Portfólio de aprendizagem",
+   "n_questoes": 10
+  }
+ ],
+ "licoes": [
+  {
+   "id": "m1l1",
+   "modulo": 1,
+   "numero": 1,
+   "titulo": "Metas que dá para conferir"
+  },
+  {
+   "id": "m1l2",
+   "modulo": 1,
+   "numero": 2,
+   "titulo": "Diagnóstico sem consulta"
+  },
+  {
+   "id": "m1l3",
+   "modulo": 1,
+   "numero": 3,
+   "titulo": "Um plano que cabe na vida real"
+  },
+  {
+   "id": "m1l4",
+   "modulo": 1,
+   "numero": 4,
+   "titulo": "Tela aberta não é aprendizagem"
+  },
+  {
+   "id": "m1l5",
+   "modulo": 1,
+   "numero": 5,
+   "titulo": "Errar, registrar e replanejar"
+  },
+  {
+   "id": "m2l1",
+   "modulo": 2,
+   "numero": 1,
+   "titulo": "Pistas em vez de respostas"
+  },
+  {
+   "id": "m2l2",
+   "modulo": 2,
+   "numero": 2,
+   "titulo": "Explicações do seu tamanho"
+  },
+  {
+   "id": "m2l3",
+   "modulo": 2,
+   "numero": 3,
+   "titulo": "Perguntas que fazem pensar"
+  },
+  {
+   "id": "m2l4",
+   "modulo": 2,
+   "numero": 4,
+   "titulo": "Analogias e divergências"
+  },
+  {
+   "id": "m2l5",
+   "modulo": 2,
+   "numero": 5,
+   "titulo": "Autoria e o momento de pedir ajuda humana"
+  },
+  {
+   "id": "m3l1",
+   "modulo": 3,
+   "numero": 1,
+   "titulo": "Resumo que não distorce"
+  },
+  {
+   "id": "m3l2",
+   "modulo": 3,
+   "numero": 2,
+   "titulo": "Mapas mentais com relações"
+  },
+  {
+   "id": "m3l3",
+   "modulo": 3,
+   "numero": 3,
+   "titulo": "Referências que existem"
+  },
+  {
+   "id": "m3l4",
+   "modulo": 3,
+   "numero": 4,
+   "titulo": "Quando as fontes discordam"
+  },
+  {
+   "id": "m3l5",
+   "modulo": 3,
+   "numero": 5,
+   "titulo": "Conferir os números e os gêneros"
+  },
+  {
+   "id": "m4l1",
+   "modulo": 4,
+   "numero": 1,
+   "titulo": "Lembrar é treinar"
+  },
+  {
+   "id": "m4l2",
+   "modulo": 4,
+   "numero": 2,
+   "titulo": "Revisão espaçada"
+  },
+  {
+   "id": "m4l3",
+   "modulo": 4,
+   "numero": 3,
+   "titulo": "Simulados bem feitos"
+  },
+  {
+   "id": "m4l4",
+   "modulo": 4,
+   "numero": 4,
+   "titulo": "Feedback que ensina"
+  },
+  {
+   "id": "m4l5",
+   "modulo": 4,
+   "numero": 5,
+   "titulo": "Domínio de verdade"
+  },
+  {
+   "id": "m5l1",
+   "modulo": 5,
+   "numero": 1,
+   "titulo": "Material que todos conseguem usar"
+  },
+  {
+   "id": "m5l2",
+   "modulo": 5,
+   "numero": 2,
+   "titulo": "Estudar com pouca internet"
+  },
+  {
+   "id": "m5l3",
+   "modulo": 5,
+   "numero": 3,
+   "titulo": "Telas, pausas e equilíbrio"
+  },
+  {
+   "id": "m5l4",
+   "modulo": 5,
+   "numero": 4,
+   "titulo": "Dados de estudantes protegidos"
+  },
+  {
+   "id": "m5l5",
+   "modulo": 5,
+   "numero": 5,
+   "titulo": "Onde fica o seu progresso"
+  },
+  {
+   "id": "m6l1",
+   "modulo": 6,
+   "numero": 1,
+   "titulo": "Autoria em projetos com IA"
+  },
+  {
+   "id": "m6l2",
+   "modulo": 6,
+   "numero": 2,
+   "titulo": "Quem escolhe a pergunta"
+  },
+  {
+   "id": "m6l3",
+   "modulo": 6,
+   "numero": 3,
+   "titulo": "Rubricas claras"
+  },
+  {
+   "id": "m6l4",
+   "modulo": 6,
+   "numero": 4,
+   "titulo": "Medir impacto com honestidade"
+  },
+  {
+   "id": "m6l5",
+   "modulo": 6,
+   "numero": 5,
+   "titulo": "Melhorar antes de ampliar"
+  }
+ ]
+}

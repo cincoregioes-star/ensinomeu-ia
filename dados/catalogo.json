@@ -1,9 +1,44 @@
 {
-  "cursos": [
-    {"slug": "ia-do-zero", "titulo": "Inteligência Artificial do Zero", "status": "disponivel", "trilha": "Estudante e Dia a Dia", "horas": 20, "resumo": "O curso de entrada: o que é IA, como ela aprende, prompts, segurança e um projeto prático. 6 módulos, 30 lições, 60 questões comentadas e 6 missões."},
-    {"slug": "como-a-ia-funciona", "titulo": "Como a IA Funciona", "status": "em-breve", "trilha": "Estudante", "resumo": "Dados, aprendizado de máquina, algoritmos, redes neurais e justiça dos sistemas."},
-    {"slug": "ia-generativa-e-prompts", "titulo": "IA Generativa e Prompts", "status": "em-breve", "trilha": "Estudante", "resumo": "Texto, imagem e áudio com IA, engenharia de prompts, verificação e portfólio."},
-    {"slug": "ia-aplicada-aos-estudos", "titulo": "IA Aplicada aos Estudos", "status": "em-breve", "trilha": "Estudante", "resumo": "Plano de estudos, tutor com IA, resumos, revisão e simulados, sem colar."},
-    {"slug": "ia-para-pesquisas-e-redacoes", "titulo": "IA para Pesquisas e Redações", "status": "em-breve", "trilha": "Estudante", "resumo": "Fontes, citações, leitura crítica, argumentação e integridade na redação."}
-  ]
+ "cursos": [
+  {
+   "slug": "ia-do-zero",
+   "titulo": "Inteligência Artificial do Zero",
+   "status": "disponivel",
+   "horas": 20,
+   "nivel": "Iniciante",
+   "resumo": "O que é IA, como ela aprende, como pedir bem, como se proteger e como criar um projeto útil, com linguagem simples e exemplos reais. 6 módulos, 30 lições, 60 questões comentadas e 6 missões."
+  },
+  {
+   "slug": "como-a-ia-funciona",
+   "titulo": "Como a IA Funciona",
+   "status": "disponivel",
+   "horas": 20,
+   "nivel": "Intermediário",
+   "resumo": "Dados, aprendizado de máquina, algoritmos, redes neurais e justiça dos sistemas, explicados com exemplos da escola e da horta. 6 módulos, 30 lições, 60 questões comentadas e 6 missões."
+  },
+  {
+   "slug": "ia-generativa-e-prompts",
+   "titulo": "IA Generativa e Prompts",
+   "status": "disponivel",
+   "horas": 20,
+   "nivel": "Intermediário",
+   "resumo": "Como pedir bem à IA, usar texto, imagem e áudio com responsabilidade, verificar o que ela produz e montar um portfólio honesto. 6 módulos, 30 lições, 60 questões comentadas e 6 missões."
+  },
+  {
+   "slug": "ia-aplicada-aos-estudos",
+   "titulo": "IA Aplicada aos Estudos",
+   "status": "disponivel",
+   "horas": 20,
+   "nivel": "Iniciante",
+   "resumo": "Plano de estudos, tutor com IA, resumos, fontes, revisão espaçada e simulados: estudar melhor com IA, sem colar. 6 módulos, 30 lições, 60 questões comentadas e 6 missões."
+  },
+  {
+   "slug": "ia-para-pesquisas-e-redacoes",
+   "titulo": "IA para Pesquisas e Redações",
+   "status": "disponivel",
+   "horas": 20,
+   "nivel": "Intermediário",
+   "resumo": "Da pergunta de pesquisa à redação final: fontes, citações, leitura crítica, argumentação, revisão e integridade, com IA como apoio. 6 módulos, 30 lições, 60 questões comentadas e 6 missões."
+  }
+ ]
 }

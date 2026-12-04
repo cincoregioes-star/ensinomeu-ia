@@ -33,7 +33,7 @@
         <a class="btn btn-prim btn-gde" href="#diagnostico">Descobrir meu nível de IA</a>
         <a class="btn btn-sec btn-gde" href="curso.html?c=ia-do-zero">Ver o curso IA do Zero</a>
       </div>
-      <p class="pequeno muted" style="margin-top:14px">As 2 primeiras aulas são grátis · Certificado com código de validação</p>
+      <p class="pequeno muted" style="margin-top:14px">5 cursos · As 2 primeiras lições de cada curso são grátis · Certificado com código de validação</p>
     </div>
     <div style="flex:1 1 360px;min-width:0">
       <div class="cartao" id="diagnostico" aria-live="polite">
@@ -55,8 +55,8 @@
         <span class="etiqueta">ONLINE · 5º ANO AO ENSINO MÉDIO</span>
         <h3>IA Estudante</h3>
         <p style="margin:0">Estudar com IA sem colar: entender como a IA funciona, escrever bons pedidos, checar informações e usar com ética.</p>
-        <ul class="lista-check"><li>Curso IA do Zero: 30 lições, 60 questões</li><li>Missões práticas e certificado</li><li>Acompanhamento dos pais pelo painel</li></ul>
-        <a class="btn btn-prim" style="margin-top:auto" href="curso.html?c=ia-do-zero">Começar a trilha</a>
+        <ul class="lista-check"><li>5 cursos: 150 lições e 300 questões comentadas</li><li>Missões práticas e certificado por curso</li><li>Acompanhamento dos pais pelo painel</li></ul>
+        <a class="btn btn-prim" style="margin-top:auto" href="#catalogo-titulo">Ver os cursos</a>
       </article>
       <article class="cartao plano" style="display:flex;flex-direction:column;gap:10px">
         <span class="etiqueta">PRESENCIAL EM BEBERIBE · ADULTOS E 40+</span>
@@ -74,7 +74,7 @@
       </article>
     </div>
 
-    <h3 style="margin-top:40px">Catálogo</h3>
+    <h3 style="margin-top:40px" id="catalogo-titulo">Cursos disponíveis</h3>
     <div class="grade" id="catalogo"></div>
   </div>
 </section>
@@ -140,8 +140,8 @@
     <h2>Planos</h2>
     <p class="muted" style="font-size:18px">Preços claros, sem contagem regressiva e sem pegadinha.</p>
     <div class="grade">
-      <div class="cartao plano"><h3>Grátis</h3><p class="titulo" style="font-size:32px;font-weight:800">R$ 0</p><p style="margin:0">Diagnóstico e as 2 primeiras lições do curso IA do Zero.</p></div>
-      <div class="cartao plano destaque"><span class="etiqueta laranja">MAIS ESCOLHIDO</span><h3 style="margin-top:10px">IA Estudante</h3><p class="titulo" style="font-size:32px;font-weight:800" id="preco-mensal"></p><p class="muted" id="preco-anual"></p><p style="margin:0">Curso completo, 60 questões, missões, certificado e acompanhamento dos pais.</p></div>
+      <div class="cartao plano"><h3>Grátis</h3><p class="titulo" style="font-size:32px;font-weight:800">R$ 0</p><p style="margin:0">Diagnóstico e as 2 primeiras lições de cada curso.</p></div>
+      <div class="cartao plano destaque"><span class="etiqueta laranja">MAIS ESCOLHIDO</span><h3 style="margin-top:10px">IA Estudante</h3><p class="titulo" style="font-size:32px;font-weight:800" id="preco-mensal"></p><p class="muted" id="preco-anual"></p><p style="margin:0">Os 5 cursos completos, 300 questões, missões, certificados e acompanhamento dos pais.</p></div>
       <div class="cartao plano"><h3>Turma Dia a Dia</h3><p class="titulo" style="font-size:32px;font-weight:800" id="preco-turma2"></p><p class="muted" id="preco-piloto"></p><p style="margin:0">4 encontros presenciais, material impresso e certificado.</p></div>
       <div class="cartao plano"><h3>IA na Escola</h3><p class="titulo" style="font-size:26px;font-weight:800" id="preco-escola"></p><p style="margin:0">Trilha Estudante para turmas inteiras, com oficina opcional.</p></div>
     </div>
@@ -231,6 +231,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (quem === 'esc') { titulo = 'IA na Escola'; texto = 'Podemos levar a trilha Estudante e uma oficina presencial para a sua escola.'; link = '#escolas'; botao = 'Falar com a gente'; }
     else if (quem === 'adu' && (modo === 'pres' || nivel === 0 || alvo === 'golpe' || alvo === 'dia')) { titulo = 'IA no Dia a Dia (presencial)'; texto = 'Uma turma pequena em Beberibe, começando do zero no seu celular.'; link = '#turmas'; botao = 'Ver turmas'; }
     else if (quem === 'pai') { titulo = 'Curso IA do Zero para seu filho'; texto = 'Ele estuda online e você acompanha o progresso pelo painel do responsável.'; link = 'curso.html?c=ia-do-zero'; botao = 'Conhecer o curso'; }
+    else if (alvo === 'estudar' && nivel > 0) { titulo = 'IA Aplicada aos Estudos'; texto = 'Plano de estudos, tutor com IA, resumos e simulados, sem colar.'; link = 'curso.html?c=ia-aplicada-aos-estudos'; botao = 'Começar agora'; }
+    else if (nivel === 2) { titulo = 'IA Generativa e Prompts'; texto = 'Você já usa IA: agora aprenda a pedir melhor e a verificar o que ela produz.'; link = 'curso.html?c=ia-generativa-e-prompts'; botao = 'Começar agora'; }
     else { titulo = 'Curso IA do Zero'; texto = 'Comece pelas 2 lições grátis e avance no seu ritmo.'; link = 'curso.html?c=ia-do-zero'; botao = 'Começar agora'; }
     $('#diag-passo').textContent = 'SEU RESULTADO';
     $('#diag-pergunta').textContent = 'Seu nível: ' + nomeNivel;

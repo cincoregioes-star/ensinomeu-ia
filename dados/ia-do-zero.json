@@ -3,6 +3,12 @@
  "titulo": "Inteligência Artificial do Zero",
  "horas": 20,
  "nivel": "Iniciante",
+ "resumo": "O que é IA, como ela aprende, como pedir bem, como se proteger e como criar um projeto útil, com linguagem simples e exemplos reais.",
+ "para_quem": [
+  "Estudantes do 5º ano ao ensino médio",
+  "Adultos que estão começando com IA",
+  "Quem quer usar IA com segurança, sem cair em golpes nem em informação falsa"
+ ],
  "aulas_gratis": [
   "m1l1",
   "m1l2"
@@ -20,123 +26,8 @@
     "m1l4",
     "m1l5"
    ],
-   "missao": {
-    "titulo": "Mapa da IA na rotina",
-    "tarefa": "Escolha seis tarefas do cotidiano. Identifique onde existe IA, uma utilidade, um risco e quem deve revisar.",
-    "dica": "Registre pelo menos três exemplos, um risco e um cuidado."
-   },
-   "questoes": [
-    {
-     "pergunta": "Uma escola usa software para organizar nomes em ordem alfabética. Isso é, por si só, aprendizado de máquina?",
-     "opcoes": [
-      "Não; somente sistemas que produzem imagens podem usar inteligência artificial.",
-      "Sim; qualquer operação com uma lista representa treinamento de IA.",
-      "Sim; organizar textos implica que o software aprendeu com os alunos.",
-      "Não; a ordenação ocorre por regras determinísticas, sem modelo treinado."
-     ],
-     "correta": 3,
-     "explicacao": "Ordenar por uma regra conhecida é automação convencional. Aprendizado de máquina requer ajuste de um modelo com dados."
-    },
-    {
-     "pergunta": "Um aplicativo converte gravações de voz em legendas. Qual capacidade de IA é central?",
-     "opcoes": [
-      "Detecção de objetos, que localiza elementos visuais em fotografias.",
-      "Reconhecimento de fala, que converte sinais de áudio em palavras.",
-      "Síntese de fala, que transforma textos digitados em sons produzidos.",
-      "Tradução automática, que converte uma frase entre línguas distintas."
-     ],
-     "correta": 1,
-     "explicacao": "A entrada é um sinal acústico e a saída é uma transcrição. Síntese de voz faz o caminho inverso."
-    },
-    {
-     "pergunta": "Um assistente escreveu um resumo convincente, mas citou uma pesquisa inexistente. O que isso demonstra?",
-     "opcoes": [
-      "A qualidade gramatical permite presumir que as fontes são autênticas.",
-      "Uma referência inexistente comprova que o modelo acessou dados novos.",
-      "Texto fluente não garante verificação factual das afirmações geradas.",
-      "Erros bibliográficos ocorrem apenas quando o texto foi traduzido."
-     ],
-     "correta": 2,
-     "explicacao": "Modelos podem gerar referências plausíveis e incorretas. Conferir título, autores e publicação continua necessário."
-    },
-    {
-     "pergunta": "Qual situação diferencia IA generativa de um classificador de mensagens?",
-     "opcoes": [
-      "Indicar se uma mensagem recebida é publicidade ou comunicação pessoal.",
-      "Atribuir uma nota de probabilidade a uma mensagem recebida.",
-      "Separar mensagens existentes entre categorias previamente definidas.",
-      "Produzir um rascunho de mensagem nova a partir de uma instrução."
-     ],
-     "correta": 3,
-     "explicacao": "A IA generativa cria conteúdo; a classificação atribui classes a exemplos observados. Um sistema pode combinar as duas funções."
-    },
-    {
-     "pergunta": "Uma ferramenta sugere cores de cartaz e outra recomenda negar automaticamente uma matrícula. Qual exige controle mais rigoroso?",
-     "opcoes": [
-      "Ambas exigem o mesmo controle, pois utilizam processamento digital.",
-      "A decisão de matrícula apenas se ocorrer um erro de digitação.",
-      "A decisão de matrícula, pois pode afetar direitos e oportunidades.",
-      "A escolha de cores, porque depende de uma preferência estética."
-     ],
-     "correta": 2,
-     "explicacao": "A intensidade da supervisão deve acompanhar o risco e o impacto sobre pessoas. Decisões escolares sensíveis exigem revisão."
-    },
-    {
-     "pergunta": "Um modelo identifica mensagens indesejadas. Sua saída principal é qual?",
-     "opcoes": [
-      "Uma cópia da mensagem reescrita em outra língua automaticamente.",
-      "Classificação da mensagem, possivelmente acompanhada de pontuação.",
-      "Uma explicação jurídica sobre a identidade do remetente da mensagem.",
-      "Uma previsão exata de quando o remetente escreverá novamente."
-     ],
-     "correta": 1,
-     "explicacao": "Filtros de spam são exemplos típicos de classificação. O modelo pode estimar um escore e aplicar um limite."
-    },
-    {
-     "pergunta": "Um robô de limpeza usa trajetórias fixas e um chatbot responde perguntas. O que se pode concluir?",
-     "opcoes": [
-      "IA não exige corpo físico, e um robô pode operar com regras fixas.",
-      "A existência de sensores torna obrigatório o aprendizado por reforço.",
-      "Todo chatbot controla um robô, ainda que remotamente por software.",
-      "A presença de motores indica que o equipamento usa redes neurais."
-     ],
-     "correta": 0,
-     "explicacao": "Robótica e IA são áreas relacionadas, mas distintas. Software pode usar IA sem robô, e robôs podem operar sem modelos aprendidos."
-    },
-    {
-     "pergunta": "Um programa responde corretamente a dez perguntas conhecidas. Qual conclusão é defensável?",
-     "opcoes": [
-      "O programa acertou o conjunto, mas requer testes em casos novos.",
-      "Ele dispensa validação se apresentar linguagem natural e boa fluência.",
-      "Ele dominou o assunto e responderá corretamente a qualquer questão.",
-      "Ele se tornou consciente do conteúdo por reconhecer as dez respostas."
-     ],
-     "correta": 0,
-     "explicacao": "Desempenho em exemplos vistos não prova generalização. São necessários exemplos independentes e análise de erros."
-    },
-    {
-     "pergunta": "Uma IA cria uma imagem realista de uma praça que não existe. Como descrevê-la em um material educativo?",
-     "opcoes": [
-      "Como simulação histórica fiel, porque os objetos parecem verossímeis.",
-      "Como fotografia documental, desde que a resolução seja suficientemente alta.",
-      "Como ilustração gerada por IA, sem apresentá-la como registro do local.",
-      "Como comprovação da existência da praça, se houver pessoas na cena."
-     ],
-     "correta": 2,
-     "explicacao": "Imagem sintética não é evidência documental. Identificação explícita protege a credibilidade do conteúdo."
-    },
-    {
-     "pergunta": "Um estudante pede à IA a resposta pronta de um exercício. Qual alternativa promove aprendizagem efetiva?",
-     "opcoes": [
-      "Pedir um texto final e memorizá-lo antes de identificar o método usado.",
-      "Pedir pistas, tentar resolver e discutir o raciocínio apresentado.",
-      "Solicitar mais versões da resposta e escolher a que tiver mais palavras.",
-      "Copiar o primeiro resultado e deixar a conferência para o professor."
-     ],
-     "correta": 1,
-     "explicacao": "A IA pode apoiar prática ativa e feedback. Entender o caminho da solução é mais relevante que copiar o produto final."
-    }
-   ]
+   "missao_titulo": "Mapa da IA na rotina",
+   "n_questoes": 10
   },
   {
    "numero": 2,
@@ -150,123 +41,8 @@
     "m2l4",
     "m2l5"
    ],
-   "missao": {
-    "titulo": "Classificação sem código",
-    "tarefa": "Crie uma regra para classificar 12 frutas fictícias por cor e tamanho. Teste três exemplos novos e discuta os erros.",
-    "dica": "Explique a regra, um teste e uma limitação."
-   },
-   "questoes": [
-    {
-     "pergunta": "Ao treinar um classificador de mudas, qual é a função dos exemplos rotulados?",
-     "opcoes": [
-      "Determinar o custo da coleta sem interferir na previsão produzida.",
-      "Substituir a avaliação do modelo por opiniões de quem criou a planilha.",
-      "Ligar características das mudas aos rótulos durante o treinamento.",
-      "Permitir que a categoria correta seja descoberta apenas após a implantação."
-     ],
-     "correta": 2,
-     "explicacao": "Em aprendizado supervisionado, exemplos e rótulos orientam o ajuste dos parâmetros."
-    },
-    {
-     "pergunta": "Um detector foi treinado com fotos de folhas apenas sob luz intensa. Qual teste revela melhor sua limitação?",
-     "opcoes": [
-      "Repetir a avaliação com as mesmas fotografias selecionadas para treino.",
-      "Aumentar o brilho das imagens de treino e usá-las também como teste.",
-      "Calcular quantas fotos foram salvas sem comparar as previsões feitas.",
-      "Avaliar fotos novas sob sombra, contraluz e iluminação variada."
-     ],
-     "correta": 3,
-     "explicacao": "Variação de iluminação fora do conjunto de treino testa generalização e robustez."
-    },
-    {
-     "pergunta": "Uma escola quer estimar o desempenho de um modelo em novas turmas. Qual divisão é mais apropriada?",
-     "opcoes": [
-      "Treinar e avaliar repetidamente sobre as mesmas respostas memorizadas.",
-      "Descartar resultados inesperados antes de divulgar a taxa de acertos.",
-      "Selecionar os exemplos que deram melhores resultados durante o treino.",
-      "Reservar exemplos não usados no ajuste para avaliar em outro conjunto."
-     ],
-     "correta": 3,
-     "explicacao": "Separar dados de treino e avaliação reduz otimismo artificial. Casos independentes mostram melhor a capacidade de generalização."
-    },
-    {
-     "pergunta": "Uma equipe confunde algoritmo com modelo treinado. Qual distinção é correta?",
-     "opcoes": [
-      "Algoritmo define procedimentos; modelo treinado contém parâmetros ajustados.",
-      "Algoritmo é sempre uma rede neural; modelo é sempre um banco de dados.",
-      "Algoritmo é uma entrada de texto; modelo é apenas a tela de resultados.",
-      "Algoritmo contém somente dados; modelo define exclusivamente regras jurídicas."
-     ],
-     "correta": 0,
-     "explicacao": "Treinar um algoritmo pode produzir parâmetros de um modelo. Os conceitos não são sinônimos."
-    },
-    {
-     "pergunta": "Uma IA recebe a foto de uma fruta e escolhe entre 'banana', 'manga' e 'maçã'. Qual tarefa realiza?",
-     "opcoes": [
-      "Agrupamento puro, pois não utiliza categorias na saída apresentada.",
-      "Classificação multiclasse, pois a saída é uma categoria definida.",
-      "Geração de texto livre, pois a saída não depende de classes previstas.",
-      "Regressão, pois calcula obrigatoriamente uma quantidade contínua."
-     ],
-     "correta": 1,
-     "explicacao": "A tarefa consiste em atribuir uma classe a uma imagem. O modelo pode também produzir escores para cada classe."
-    },
-    {
-     "pergunta": "Um detector apresenta 95% de acertos no total, mas erra mais com folhas de uma espécie rara. Qual investigação é necessária?",
-     "opcoes": [
-      "Usar apenas a acurácia média, porque ela resume todos os grupos.",
-      "Avaliar erros por espécie e equilíbrio de exemplos no treinamento.",
-      "Retirar a espécie rara do relatório e manter a precisão divulgada.",
-      "Aumentar a resolução do logotipo, sem revisar dados ou previsões."
-     ],
-     "correta": 1,
-     "explicacao": "Médias podem ocultar falhas sistemáticas. Subgrupos e distribuição dos dados precisam ser examinados."
-    },
-    {
-     "pergunta": "Um assistente fornece nomes de artigos que não existem. Qual característica do modelo explica o risco?",
-     "opcoes": [
-      "Geração plausível não comprova consulta às fontes mencionadas.",
-      "O modelo rejeita automaticamente títulos que não estejam em bibliotecas.",
-      "A resposta é sempre conferida por um pesquisador antes de aparecer.",
-      "Referências produzidas por IA são registros bibliográficos certificados."
-     ],
-     "correta": 0,
-     "explicacao": "Plausibilidade linguística e existência de uma publicação são coisas diferentes."
-    },
-    {
-     "pergunta": "Uma escola utiliza um classificador de dificuldade de textos. Qual sequência representa a fase de uso?",
-     "opcoes": [
-      "Preparar uma nova entrada e aplicar o modelo para prever a saída.",
-      "Obter previsão, escolher rótulos e só depois escrever o texto analisado.",
-      "Publicar o resultado, treinar com ele e excluir a entrada original.",
-      "Criar certificado, alimentar o painel e ignorar os dados do texto."
-     ],
-     "correta": 0,
-     "explicacao": "Na inferência, o modelo já treinado processa entradas novas e produz saídas. Preparação consistente é importante."
-    },
-    {
-     "pergunta": "Um modelo acerta 98% dos exemplos de um grupo majoritário e 58% de outro. O que fazer antes de utilizá-lo?",
-     "opcoes": [
-      "Somar as duas porcentagens e divulgar o resultado como índice final.",
-      "Aceitar a diferença como inevitável porque a média geral é alta.",
-      "Investigar os dados e analisar as taxas de erro de cada grupo.",
-      "Aplicar a ferramenta apenas ao grupo que produz resultados melhores."
-     ],
-     "correta": 2,
-     "explicacao": "Diferenciais de desempenho podem indicar falta de representatividade ou outros fatores. Exigem investigação contextual."
-    },
-    {
-     "pergunta": "Um sistema estima quantas mudas germinarão na próxima semana. Como interpretar a saída?",
-     "opcoes": [
-      "Uma estimativa condicionada aos dados e às condições observadas.",
-      "Como contagem definitiva, pois previsões são equivalentes a medições.",
-      "Como conclusão independente da qualidade dos registros utilizados.",
-      "Como garantia de germinação, desde que o modelo tenha sido treinado."
-     ],
-     "correta": 0,
-     "explicacao": "Previsões não são certezas. Mudanças de clima e manejo podem alterar o resultado real."
-    }
-   ]
+   "missao_titulo": "Classificação sem código",
+   "n_questoes": 10
   },
   {
    "numero": 3,
@@ -280,123 +56,8 @@
     "m3l4",
     "m3l5"
    ],
-   "missao": {
-    "titulo": "Ideia útil para a comunidade",
-    "tarefa": "Imagine um material educativo para escola, trabalho ou comunidade. Defina público, problema, benefício, risco e revisão humana.",
-    "dica": "Escreva objetivo, público, risco e verificação."
-   },
-   "questoes": [
-    {
-     "pergunta": "Um aluno quer aprender frações com ajuda de IA. Qual solicitação favorece prática e diagnóstico?",
-     "opcoes": [
-      "Redija a tarefa inteira para eu copiar antes de conhecer os exemplos.",
-      "Escolha apenas exercícios já resolvidos e mostre só os resultados finais.",
-      "Produza uma avaliação sem explicar o que deveria ser aprendido.",
-      "Pedir problemas graduais, tentar responder e examinar meus erros."
-     ],
-     "correta": 3,
-     "explicacao": "Problemas graduais e correção por tentativa dão ao aluno oportunidade de raciocinar e melhorar."
-    },
-    {
-     "pergunta": "Uma professora já elaborou um texto original e quer torná-lo mais claro. Qual uso preserva melhor sua autoria?",
-     "opcoes": [
-      "Pedir citações sem conferência e tratá-las como pesquisas realizadas.",
-      "Substituir o conteúdo integral sem avaliar fatos ou adequação curricular.",
-      "Pedir que a IA invente entrevistas e atribua à autora as falas criadas.",
-      "Solicitar sugestões de clareza e decidir quais modificações incorporar."
-     ],
-     "correta": 3,
-     "explicacao": "Revisão assistida preserva a responsabilidade sobre o conteúdo. Fatos e fontes precisam continuar verificáveis."
-    },
-    {
-     "pergunta": "Uma oficina comunitária precisa de plano de estudo em quatro semanas. Qual informação torna o plano viável?",
-     "opcoes": [
-      "Tempo disponível, conhecimentos prévios e objetivos alcançáveis.",
-      "Marca do aplicativo mais popular entre os participantes da oficina.",
-      "Preferência de cores das capas, antes de definir objetivos do curso.",
-      "Quantidade de anúncios vistos pelos estudantes ao abrir a plataforma."
-     ],
-     "correta": 0,
-     "explicacao": "Um planejamento começa com objetivos, diagnóstico dos alunos e tempo real disponível."
-    },
-    {
-     "pergunta": "Uma microempreendedora usa IA para redigir descrições dos produtos. Qual verificação é prioritária antes de anunciar?",
-     "opcoes": [
-      "Conferir características, preços e promessas com informações realmente disponíveis.",
-      "Pedir mais adjetivos para o produto sem comparar o texto com a mercadoria.",
-      "Publicar o rascunho integral porque textos bem escritos são comprovadamente corretos.",
-      "Substituir dados do fornecedor por números sugeridos para deixar o texto atraente."
-     ],
-     "correta": 0,
-     "explicacao": "A IA pode auxiliar na redação, mas a anunciante continua responsável por informações comerciais verificáveis."
-    },
-    {
-     "pergunta": "Uma ferramenta gera legendas para vídeo de ciências. Que revisão é mais útil antes de divulgar?",
-     "opcoes": [
-      "Medir apenas o número de caracteres para decidir se houve transcrição fiel.",
-      "Remover palavras técnicas para que as legendas pareçam mais fáceis.",
-      "Conferir termos técnicos, unidades e trechos com o áudio original.",
-      "Assumir que o reconhecimento de fala acertou as falas porque há pontuação."
-     ],
-     "correta": 2,
-     "explicacao": "Erros em termos técnicos mudam o sentido do conteúdo. A transcrição precisa ser conferida."
-    },
-    {
-     "pergunta": "Em uma oficina, alguém quer usar dados reais de saúde dos vizinhos para testar um assistente. Qual alternativa é apropriada?",
-     "opcoes": [
-      "Substituir por registros fictícios suficientes para demonstrar o procedimento.",
-      "Enviar registros com nomes completos para obter respostas mais contextualizadas.",
-      "Compartilhar os dados em grupo restrito, tratando o acesso como consentimento.",
-      "Copiar dados antigos de terceiros porque o uso seria apenas educativo."
-     ],
-     "correta": 0,
-     "explicacao": "Prototipagem didática não exige exposição de dados sensíveis. A minimização reduz riscos desnecessários."
-    },
-    {
-     "pergunta": "Qual proposta representa uso inicial de IA com menor impacto potencial sobre direitos?",
-     "opcoes": [
-      "Determinar automaticamente a aprovação de um estudante sem possibilidade de recurso.",
-      "Criar três versões de título para uma campanha de leitura, com revisão humana.",
-      "Emitir parecer médico definitivo com base numa única resposta automática.",
-      "Selecionar beneficiários sociais apenas com base em um escore não auditado."
-     ],
-     "correta": 1,
-     "explicacao": "Criatividade de baixo risco é um uso inicial adequado; decisões sensíveis exigem governança e avaliação específicas."
-    },
-    {
-     "pergunta": "Um aluno recebeu uma explicação de IA que contradiz sua apostila. Qual deve ser o próximo passo?",
-     "opcoes": [
-      "Escolher o texto mais extenso porque contém mais justificativas aparentes.",
-      "Comparar fontes confiáveis e pedir que as divergências sejam identificadas.",
-      "Conservar a resposta mais rápida porque a velocidade indica precisão.",
-      "Descartar a apostila antes de verificar autores e data da informação."
-     ],
-     "correta": 1,
-     "explicacao": "Conflitos entre materiais pedem verificação de evidências, não escolha pela aparência da resposta."
-    },
-    {
-     "pergunta": "Uma pequena loja pede à IA projeção de vendas. Qual apresentação da estimativa é mais responsável?",
-     "opcoes": [
-      "Tratar a projeção central como faturamento garantido no próximo mês.",
-      "Ocultar a origem dos dados para evitar questionamentos dos clientes.",
-      "Informar premissas, período analisado e faixa de incerteza, se calculada.",
-      "Exibir o maior número obtido como promessa comercial sem validação."
-     ],
-     "correta": 2,
-     "explicacao": "Estimativas dependem de condições e podem variar. Deixar premissas e limitações claras evita falsas promessas."
-    },
-    {
-     "pergunta": "Uma ferramenta de leitura em voz alta será usada por pessoas com deficiência visual. Como avaliar acessibilidade?",
-     "opcoes": [
-      "Testar tarefas reais com usuários e revisar navegação, contraste e feedback.",
-      "Substituir os testes de uso pela descrição de acessibilidade do fornecedor.",
-      "Escolher a aparência da tela por preferência exclusiva da equipe técnica.",
-      "Medir apenas quantas funções o programa oferece na página inicial."
-     ],
-     "correta": 0,
-     "explicacao": "Acessibilidade deve ser avaliada em tarefas reais com participação de quem utiliza a tecnologia."
-    }
-   ]
+   "missao_titulo": "Ideia útil para a comunidade",
+   "n_questoes": 10
   },
   {
    "numero": 4,
@@ -410,123 +71,8 @@
     "m4l4",
     "m4l5"
    ],
-   "missao": {
-    "titulo": "Laboratório de prompts",
-    "tarefa": "Escreva um prompt ruim e depois reescreva com tarefa, contexto, público, formato e critérios.",
-    "dica": "Compare pelo menos duas versões do mesmo pedido."
-   },
-   "questoes": [
-    {
-     "pergunta": "Uma IA deve produzir plano de aula. Qual elemento do pedido define melhor o resultado desejado?",
-     "opcoes": [
-      "Marca de computador utilizada pela pessoa que fará a leitura.",
-      "Quantidade de ícones da interface em que o plano será exibido.",
-      "Número de elogios que a resposta deve apresentar ao professor.",
-      "Série, objetivo de aprendizagem, duração e formato do plano."
-     ],
-     "correta": 3,
-     "explicacao": "Prompts bem contextualizados descrevem público, propósito, limitações e formato verificável."
-    },
-    {
-     "pergunta": "Qual comando tende a produzir uma explicação mais adequada ao 8º ano?",
-     "opcoes": [
-      "Faça uma explicação excelente, sem informar para quem será destinada.",
-      "Explique fotossíntese em 180 palavras, com exemplo local e exercício final.",
-      "Use linguagem sofisticada e ajuste depois, sem considerar o nível escolar.",
-      "Escreva sobre ciência em geral, usando o máximo possível de assuntos."
-     ],
-     "correta": 1,
-     "explicacao": "Um pedido com tópico, público, extensão e estrutura reduz ambiguidades e facilita revisão."
-    },
-    {
-     "pergunta": "Ao usar IA para montar questões, qual contexto é relevante sem expor estudantes?",
-     "opcoes": [
-      "Habilidade curricular, conteúdo trabalhado e nível de dificuldade esperado.",
-      "Dados privados dos familiares para prever quem obterá maior nota.",
-      "Nome completo de cada aluno e sua senha de acesso à escola.",
-      "Histórico médico individual dos participantes para personalizar alternativas."
-     ],
-     "correta": 0,
-     "explicacao": "O contexto instrucional pode ser fornecido de forma agregada e sem dados pessoais desnecessários."
-    },
-    {
-     "pergunta": "Por que especificar 'responda em tabela com fonte e data' pode ser útil?",
-     "opcoes": [
-      "Porque referências em tabela deixam de exigir checagem de existência.",
-      "Porque datas escritas em colunas tornam qualquer afirmação automaticamente atual.",
-      "Porque organiza a verificação e torna lacunas de informação mais visíveis.",
-      "Porque o formato de tabela comprova que todas as fontes foram consultadas."
-     ],
-     "correta": 2,
-     "explicacao": "Formato melhora organização e auditabilidade, mas não substitui conferência factual."
-    },
-    {
-     "pergunta": "Uma resposta omite restrições orçamentárias apresentadas no enunciado. Qual revisão de prompt é mais eficaz?",
-     "opcoes": [
-      "Pedir menos texto e presumir que o sistema lembrará do orçamento.",
-      "Solicitar uma versão mais empolgante, sem mencionar novamente os limites.",
-      "Retirar a restrição porque o resultado não a considerou inicialmente.",
-      "Repetir o teto de gastos e pedir solução que explicite o custo estimado."
-     ],
-     "correta": 3,
-     "explicacao": "Feedback específico e critérios de aceitação claros facilitam uma revisão útil."
-    },
-    {
-     "pergunta": "Uma IA sugere referência acadêmica com título e autor. Que procedimento confirma sua confiabilidade?",
-     "opcoes": [
-      "Usar a referência apenas porque o formato coincide com o padrão ABNT.",
-      "Supor que um link aparentemente acadêmico garante acesso ao estudo citado.",
-      "Pesquisar a publicação real e verificar se sustenta a afirmação apresentada.",
-      "Aceitar a referência porque possui sobrenome de autor e ano plausível."
-     ],
-     "correta": 2,
-     "explicacao": "Metadados coerentes não provam existência ou pertinência. A fonte precisa ser localizada e lida."
-    },
-    {
-     "pergunta": "Para pesquisar um tema local pouco documentado, qual instrução reduz conclusões indevidas?",
-     "opcoes": [
-      "Escreva uma versão definitiva antes de examinar documentos relevantes.",
-      "Separe documentos confirmados, hipóteses e pontos sem evidência suficiente.",
-      "Apresente um consenso mesmo quando as fontes disponíveis discordarem.",
-      "Preencha as lacunas com datas prováveis sem identificar incertezas."
-     ],
-     "correta": 1,
-     "explicacao": "Distinguir evidência de hipótese preserva o rigor da pesquisa e indica o que ainda falta investigar."
-    },
-    {
-     "pergunta": "Uma turma precisa praticar análise de dados sem coletar dados pessoais. Qual abordagem é adequada?",
-     "opcoes": [
-      "Misturar registros reais e simulados sem informar quais foram fabricados.",
-      "Usar cadastros de alunos reais sem nomes, mantendo identificadores completos.",
-      "Publicar uma tabela de moradores e pedir que participantes identifiquem pessoas.",
-      "Criar tabela sintética coerente e identificá-la explicitamente como fictícia."
-     ],
-     "correta": 3,
-     "explicacao": "Dados sintéticos permitem praticar técnicas, mas devem ser rotulados como exemplos e não evidência real."
-    },
-    {
-     "pergunta": "Dois prompts produzem planos de aula diferentes. Qual comparação é tecnicamente útil?",
-     "opcoes": [
-      "Avaliar ambos com os mesmos critérios de conteúdo, clareza e correção.",
-      "Escolher o primeiro plano por ter sido gerado antes do segundo.",
-      "Contar adjetivos positivos e escolher o plano de linguagem mais enfática.",
-      "Considerar superior o plano que utilizar mais termos técnicos desconhecidos."
-     ],
-     "correta": 0,
-     "explicacao": "Uma rubrica comum permite comparar resultados; impressão subjetiva isolada é insuficiente."
-    },
-    {
-     "pergunta": "Ao solicitar estatísticas municipais, qual restrição protege a qualidade do resultado?",
-     "opcoes": [
-      "Use números de um município vizinho sem avisar que foram substituídos.",
-      "Complete a série com valores inventados para não deixar células vazias.",
-      "Se não houver dado verificável, informe a ausência e indique a fonte necessária.",
-      "Se faltar um valor, estime qualquer número e o apresente como dado oficial."
-     ],
-     "correta": 2,
-     "explicacao": "Sem evidência, o correto é explicitar limites. Aproximações só devem ser usadas se rotuladas e justificadas."
-    }
-   ]
+   "missao_titulo": "Laboratório de prompts",
+   "n_questoes": 10
   },
   {
    "numero": 5,
@@ -540,123 +86,8 @@
     "m5l4",
     "m5l5"
    ],
-   "missao": {
-    "titulo": "Detetive de informações",
-    "tarefa": "Analise uma afirmação fictícia e proponha como verificar autor, data, fonte original e evidências antes de divulgar.",
-    "dica": "Descreva ao menos três verificações."
-   },
-   "questoes": [
-    {
-     "pergunta": "Um organizador de curso quer inserir uma lista de participantes em ferramenta externa. Qual análise deve vir primeiro?",
-     "opcoes": [
-      "Trocar o nome do arquivo e concluir que os dados deixaram de ser pessoais.",
-      "Verificar necessidade, finalidade, proteção e autorização para uso desses dados.",
-      "Compartilhar a planilha completa e avaliar a privacidade depois da importação.",
-      "Retirar o cabeçalho e tratar os registros individuais como totalmente anônimos."
-     ],
-     "correta": 1,
-     "explicacao": "Remover nomes nem sempre anonimiza registros. Avaliar finalidade, base e segurança antecede o compartilhamento."
-    },
-    {
-     "pergunta": "Uma imagem de enchente gerada por IA circula como se fosse fotografia atual. Qual conduta é apropriada?",
-     "opcoes": [
-      "Usar a imagem como prova do acontecimento caso tenha alta resolução.",
-      "Remover a legenda original e divulgar sem informar a origem da imagem.",
-      "Verificar procedência e sinalizar a imagem sintética antes de reproduzi-la.",
-      "Publicar com data aproximada porque o cenário visual parece convincente."
-     ],
-     "correta": 2,
-     "explicacao": "Realismo visual não equivale a documento. Procedência e contexto precisam ser confirmados."
-    },
-    {
-     "pergunta": "Uma IA inventa o número de um decreto, mas escreve uma justificativa convincente. Como classificar a falha?",
-     "opcoes": [
-      "Divergência de estilo, sem impacto sobre a correção do conteúdo jurídico.",
-      "Confirmação de que o decreto existe, pois o texto contém detalhes específicos.",
-      "Atualização automática de uma norma que não estava disponível nos arquivos.",
-      "Geração de informação não fundamentada, que exige conferência documental."
-     ],
-     "correta": 3,
-     "explicacao": "Detalhes concretos inventados são particularmente perigosos em temas oficiais. É necessário localizar o ato original."
-    },
-    {
-     "pergunta": "Um vídeo usa voz sintética de uma pessoa pública para divulgar fala não pronunciada. Qual risco principal?",
-     "opcoes": [
-      "Induzir o público a atribuir declarações falsas a uma pessoa real.",
-      "Garantir neutralidade editorial porque a voz parece natural ao ouvinte.",
-      "Transformar automaticamente o vídeo em um registro verificável de entrevista.",
-      "Aumentar a velocidade de edição sem modificar a interpretação do público."
-     ],
-     "correta": 0,
-     "explicacao": "Reproduções sintéticas podem simular autoria. A identificação clara da manipulação é essencial."
-    },
-    {
-     "pergunta": "Uma escola usa IA para recomendar apoio pedagógico. O sistema deve poder definir reprovação sem revisão?",
-     "opcoes": [
-      "Sim, se a média prevista pelo software superar a nota do último trimestre.",
-      "Não, mas a decisão deve ser tomada por outro programa igualmente automático.",
-      "Sim, desde que a ferramenta permita exportar o resultado como planilha.",
-      "Não; decisões relevantes exigem critérios transparentes e revisão humana."
-     ],
-     "correta": 3,
-     "explicacao": "Recomendações podem apoiar profissionais; decisões com efeitos importantes exigem governança e possibilidade de contestação."
-    },
-    {
-     "pergunta": "Uma equipe quer publicar exemplos em material de formação. Qual medida reduz riscos à privacidade?",
-     "opcoes": [
-      "Substituir casos identificáveis por situações inventadas e claramente rotuladas.",
-      "Publicar conversas reais retirando apenas os primeiros nomes dos envolvidos.",
-      "Compartilhar informações sensíveis apenas para inscritos, sem finalidade definida.",
-      "Usar fichas pessoais antigas porque o curso é ofertado gratuitamente."
-     ],
-     "correta": 0,
-     "explicacao": "Casos fictícios protegem pessoas sem prejudicar o ensino de conceitos."
-    },
-    {
-     "pergunta": "Uma notícia viral atribui uma declaração a um gestor, mas não mostra a gravação original. Qual checagem é prioritária?",
-     "opcoes": [
-      "Contar compartilhamentos para estimar se a declaração realmente ocorreu.",
-      "Consultar fonte primária, data e contexto antes de reproduzir a afirmação.",
-      "Dar preferência à versão com maior quantidade de comentários positivos.",
-      "Confiar na imagem do post se ela apresenta logomarca institucional."
-     ],
-     "correta": 1,
-     "explicacao": "Popularidade não comprova fatos. Fontes originais e contexto são essenciais."
-    },
-    {
-     "pergunta": "Um sistema escolar tem desempenho geral adequado, mas apresenta mais erros com leitores de tela. O que avaliar?",
-     "opcoes": [
-      "A estética da página inicial como substituta de testes de acessibilidade.",
-      "Somente o tempo médio de carregamento para os usuários sem deficiência.",
-      "A taxa total de acesso, sem considerar barreiras relatadas por participantes.",
-      "Acessibilidade e resultados por grupo, com testes de tarefas representativas."
-     ],
-     "correta": 3,
-     "explicacao": "Indicadores gerais podem ocultar exclusão. Testes com pessoas afetadas devem orientar a correção."
-    },
-    {
-     "pergunta": "Um serviço educacional exige criar conta externa de uma criança. Qual postura é apropriada?",
-     "opcoes": [
-      "Fornecer contatos e documentos da criança por padrão em todos os serviços.",
-      "Criar a conta com informações de outra pessoa para simplificar o processo.",
-      "Usar qualquer aplicativo sem avaliar finalidade ou tratamento de dados.",
-      "Avaliar necessidade, regras aplicáveis, proteção de dados e supervisão responsável."
-     ],
-     "correta": 3,
-     "explicacao": "Crianças e adolescentes precisam de cuidados específicos. Uso de plataformas externas demanda avaliação de privacidade e adequação pedagógica."
-    },
-    {
-     "pergunta": "Uma escola pretende usar respostas de alunos para treinar ferramenta de terceiros. Qual questão deve ser esclarecida?",
-     "opcoes": [
-      "Qual nota escolar o treinamento produzirá, antes mesmo de testar o sistema.",
-      "Qual finalidade legitima o uso e quais proteções se aplicam aos dados.",
-      "Quantos modelos diferentes podem receber os dados sem restrição de uso.",
-      "Quanto o fornecedor pagará por cada resposta, independentemente de consentimento."
-     ],
-     "correta": 1,
-     "explicacao": "Uso secundário de dados educacionais não é automaticamente permitido. Finalidade, transparência e salvaguardas importam."
-    }
-   ]
+   "missao_titulo": "Detetive de informações",
+   "n_questoes": 10
   },
   {
    "numero": 6,
@@ -670,123 +101,8 @@
     "m6l4",
     "m6l5"
    ],
-   "missao": {
-    "titulo": "Mini projeto responsável",
-    "tarefa": "Descreva um protótipo simples de uso de IA: problema, público, material esperado, teste, limites e melhorias.",
-    "dica": "Inclua problema, como verificar, limitações e próxima melhoria."
-   },
-   "questoes": [
-    {
-     "pergunta": "Uma comunidade quer criar um assistente de orientação sobre cursos gratuitos. Qual primeira decisão é mais útil?",
-     "opcoes": [
-      "Registrar todos os moradores como usuários antes de testar uma versão simples.",
-      "Prometer aprovação profissional sem definir conteúdos nem critérios de avaliação.",
-      "Delimitar público, dúvidas atendidas e como conferir informações oferecidas.",
-      "Escolher a mascote do projeto antes de identificar necessidades dos moradores."
-     ],
-     "correta": 2,
-     "explicacao": "Definir problema e público permite estabelecer resultados observáveis e riscos do projeto."
-    },
-    {
-     "pergunta": "Uma equipe afirma que sua cartilha 'melhorou o aprendizado'. Qual evidência sustentaria melhor essa frase?",
-     "opcoes": [
-      "Informar que a cartilha possui capa atraente e vinte páginas ilustradas.",
-      "Comparar resultados de uma atividade antes e depois, descrevendo suas limitações.",
-      "Contar quantas vezes o arquivo foi aberto, sem verificar compreensão do tema.",
-      "Relatar que todos gostaram da apresentação sem avaliar o que aprenderam."
-     ],
-     "correta": 1,
-     "explicacao": "Indicadores de aprendizagem devem observar desempenho. Pequenos testes não provam causalidade, mas oferecem evidência inicial."
-    },
-    {
-     "pergunta": "Um protótipo de IA usa dados fictícios para sugerir conteúdos. Como apresentar seu alcance?",
-     "opcoes": [
-      "Como solução validada, porque os registros sintéticos foram produzidos com cuidado.",
-      "Como pesquisa de impacto comprovado, desde que tenha gráficos e logotipo.",
-      "Como demonstração didática, sem afirmar eficácia comprovada em escolas reais.",
-      "Como tecnologia pronta para uso público, pois os testes não envolveram pessoas."
-     ],
-     "correta": 2,
-     "explicacao": "Dados sintéticos são úteis para aprender, não demonstram efetividade real."
-    },
-    {
-     "pergunta": "Uma oficina recebeu comentários contraditórios sobre a clareza das perguntas. Qual ação é mais útil?",
-     "opcoes": [
-      "Escolher apenas os elogios e classificar a avaliação como aprovada.",
-      "Aumentar o número de questões sem analisar as dificuldades relatadas.",
-      "Trocar o tema do curso sem verificar se as instruções eram compreensíveis.",
-      "Definir rubrica, revisar itens problemáticos e testar novamente com participantes."
-     ],
-     "correta": 3,
-     "explicacao": "Uma revisão criteriosa distingue erros de conteúdo, linguagem e dificuldade."
-    },
-    {
-     "pergunta": "Um relatório de piloto apresenta 18 acertos entre 30 respostas e não descreve o público. O que falta?",
-     "opcoes": [
-      "Informar quem participou, condições do teste e limites da interpretação.",
-      "Remover o número de participantes para evitar comparações com outros cursos.",
-      "Apresentar apenas a duração da oficina, sem detalhar a coleta realizada.",
-      "Arredondar a taxa para 100%, porque o objetivo do projeto é educacional."
-     ],
-     "correta": 0,
-     "explicacao": "Resultados isolados não bastam. Contexto amostral e método são necessários para interpretar evidências."
-    },
-    {
-     "pergunta": "Qual seria um primeiro projeto de IA adequado para uma turma iniciante?",
-     "opcoes": [
-      "Classificar alunos por capacidade definitiva a partir de cinco respostas.",
-      "Prever direitos a benefícios e negar solicitações usando um modelo de exemplo.",
-      "Criar roteiro de horta educativa e submeter o conteúdo à revisão de professor.",
-      "Automatizar recomendações clínicas sem supervisão com base em perguntas livres."
-     ],
-     "correta": 2,
-     "explicacao": "Projetos informativos revisados oferecem aprendizagem com menor risco para pessoas."
-    },
-    {
-     "pergunta": "Uma turma testa um guia com quatro voluntários. Qual registro respeita o princípio de minimização?",
-     "opcoes": [
-      "Publicar transcrições integrais com telefone dos participantes avaliadores.",
-      "Guardar dados de saúde dos participantes para futuras pesquisas não definidas.",
-      "Solicitar documentos pessoais para provar que cada opinião foi verdadeira.",
-      "Anotar comentários relevantes sem coletar dados pessoais desnecessários."
-     ],
-     "correta": 3,
-     "explicacao": "Feedback pode ser agregado e anonimizado conforme o objetivo. Coletar menos reduz riscos."
-    },
-    {
-     "pergunta": "O relatório cita uma estatística não verificada sobre o município. Como tratar esse ponto?",
-     "opcoes": [
-      "Remover somente a referência e conservar a afirmação numérica no texto.",
-      "Identificar a pendência e consultar uma base oficial antes de divulgar o número.",
-      "Manter a estatística se ela tornar o projeto mais atraente a financiadores.",
-      "Substituir o valor por uma estimativa sem identificar que foi inventada."
-     ],
-     "correta": 1,
-     "explicacao": "Credibilidade depende de rastreabilidade. Dados não confirmados não devem ser apresentados como fatos."
-    },
-    {
-     "pergunta": "Depois do piloto, alunos apontam perguntas ambíguas. O que o plano de melhoria precisa incluir?",
-     "opcoes": [
-      "Somente a quantidade de novas imagens inseridas no material do curso.",
-      "Uma declaração de sucesso sem registrar os erros inicialmente encontrados.",
-      "Lista dos itens, causa provável do problema e evidência após correção.",
-      "Um prazo para ampliar inscrições antes de revisar os gabaritos questionados."
-     ],
-     "correta": 2,
-     "explicacao": "Correções devem ser rastreáveis e verificadas para mostrar evolução real da qualidade."
-    },
-    {
-     "pergunta": "Qual resultado demonstraria melhor conclusão responsável de um projeto educativo de IA?",
-     "opcoes": [
-      "Apresentação apenas da interface, tratando aparência como prova de eficácia.",
-      "Protótipo documentado, avaliação inicial, limitações e próximos testes definidos.",
-      "Promessa de que o aplicativo substitui especialistas sem avaliação independente.",
-      "Declaração de sucesso generalizado a partir de uma única simulação interna."
-     ],
-     "correta": 1,
-     "explicacao": "Um bom projeto distingue produto criado de impacto comprovado. Demonstração e avaliação são etapas diferentes."
-    }
-   ]
+   "missao_titulo": "Mini projeto responsável",
+   "n_questoes": 10
   }
  ],
  "licoes": [
@@ -794,451 +110,181 @@
    "id": "m1l1",
    "modulo": 1,
    "numero": 1,
-   "titulo": "IA sem mistério",
-   "texto": "Inteligência Artificial é um campo da computação dedicado a criar sistemas que realizam tarefas associadas a capacidades humanas, como interpretar linguagem, reconhecer imagens, classificar informações e sugerir caminhos. Um sistema de IA não precisa pensar como uma pessoa para executar uma dessas tarefas. Muitas aplicações seguem regras estatísticas e padrões aprendidos a partir de exemplos.",
-   "esquema": [
-    "Entrada humana",
-    "Padrões e dados",
-    "Apoio à decisão"
-   ],
-   "na_pratica": "Um filtro de mensagens pode identificar indícios de spam; isso não significa que ele compreenda a intenção humana de quem escreveu cada mensagem.",
-   "sua_vez": "Anote três tarefas que você realiza diariamente. Marque em quais um sistema de IA poderia ajudar e em quais a decisão precisa continuar humana.",
-   "lembrete": "IA não é sinônimo de robô. Um aplicativo pode usar IA sem possuir corpo físico."
+   "titulo": "IA sem mistério"
   },
   {
    "id": "m1l2",
    "modulo": 1,
    "numero": 2,
-   "titulo": "Onde a IA aparece?",
-   "texto": "Ferramentas de pesquisa, recomendações de filmes, tradução automática, reconhecimento de fala e sistemas de apoio ao atendimento podem empregar IA. Algumas soluções misturam algoritmos tradicionais com modelos treinados em dados. Por isso, nem toda função automática de um aplicativo deve ser chamada de IA.",
-   "esquema": [
-    "Pesquisa",
-    "Fala em texto",
-    "Recomendação"
-   ],
-   "na_pratica": "O cronômetro que conta segundos funciona por regras simples; uma ferramenta que transcreve fala precisa lidar com muitos padrões de som e linguagem.",
-   "sua_vez": "Liste cinco aplicações digitais e explique como você descobriria se realmente usam IA.",
-   "lembrete": "A publicidade de um produto não comprova que ele possui inteligência artificial."
+   "titulo": "Onde a IA aparece?"
   },
   {
    "id": "m1l3",
    "modulo": 1,
    "numero": 3,
-   "titulo": "IA estreita e IA generativa",
-   "texto": "Grande parte da IA atual é especializada: uma solução pode detectar defeitos em imagens, outra pode recomendar músicas. IA generativa é um grupo de técnicas capaz de produzir texto, imagens, áudio ou outros conteúdos a partir de padrões aprendidos. Gerar uma resposta plausível, porém, não garante que ela seja verdadeira.",
-   "esquema": [
-    "IA especializada",
-    "IA generativa",
-    "Revisão humana"
-   ],
-   "na_pratica": "Pedir um resumo pode resultar em texto bem escrito com datas erradas; uma conferência em fonte confiável continua necessária.",
-   "sua_vez": "Explique com suas palavras a diferença entre classificar um comentário e redigir uma resposta inédita.",
-   "lembrete": "Criatividade aparente de um modelo não equivale a autoria, consciência ou conhecimento seguro."
+   "titulo": "IA estreita e IA generativa"
   },
   {
    "id": "m1l4",
    "modulo": 1,
    "numero": 4,
-   "titulo": "O que a IA faz bem e mal",
-   "texto": "Sistemas de IA podem acelerar organização de ideias, classificação, busca de padrões e preparação de versões iniciais. Podem falhar em fatos recentes, perguntas mal definidas, situações raras e contextos com poucos dados. Seus resultados variam conforme o modelo, o treinamento e as informações fornecidas.",
-   "esquema": [
-    "Pontos fortes",
-    "Limitações",
-    "Conferir resultado"
-   ],
-   "na_pratica": "Uma IA pode sugerir estrutura para uma carta, mas não deve decidir sozinha se um benefício social deve ser concedido.",
-   "sua_vez": "Escolha uma tarefa de baixo risco e uma de alto risco. Defina o que deverá ser conferido por uma pessoa em cada caso.",
-   "lembrete": "O impacto do erro importa: decisões com efeitos importantes exigem maior supervisão."
+   "titulo": "O que a IA faz bem e mal"
   },
   {
    "id": "m1l5",
    "modulo": 1,
    "numero": 5,
-   "titulo": "Mitos e expectativas",
-   "texto": "Não existe uma ferramenta de IA infalível. Bons resultados dependem de objetivos claros, exemplos adequados, informações verificadas e revisão humana. A IA não substitui automaticamente o trabalho de professores, profissionais de saúde ou gestores. Ela pode aumentar produtividade quando usada com limites.",
-   "esquema": [
-    "Afirmação",
-    "Evidência",
-    "Conclusão crítica"
-   ],
-   "na_pratica": "Pedir “faça tudo por mim” impede que a pessoa compreenda o resultado; pedir “explique as etapas e proponha uma revisão” favorece a aprendizagem.",
-   "sua_vez": "Escreva duas afirmações comuns sobre IA e verifique se são fatos, exageros ou opiniões.",
-   "lembrete": "Evite confiar apenas na aparência profissional de uma resposta."
+   "titulo": "Mitos e expectativas"
   },
   {
    "id": "m2l1",
    "modulo": 2,
    "numero": 1,
-   "titulo": "Dados são exemplos",
-   "texto": "Dados podem incluir números, textos, imagens, sons e registros de eventos. Na aprendizagem de máquina, exemplos são usados para ajustar parâmetros de um modelo. A qualidade, a diversidade e a origem dos dados influenciam o desempenho. Dados incompletos ou enviesados podem gerar resultados injustos ou imprecisos.",
-   "esquema": [
-    "Dados variados",
-    "Ajuste do modelo",
-    "Novos exemplos"
-   ],
-   "na_pratica": "Um sistema treinado apenas com fotos bem iluminadas pode errar com imagens em ambientes escuros.",
-   "sua_vez": "Imagine um modelo que reconhece frutas. Quais variedades de imagens devem aparecer nos exemplos de treinamento?",
-   "lembrete": "Quantidade de dados não corrige automaticamente dados pouco representativos."
+   "titulo": "Dados são exemplos"
   },
   {
    "id": "m2l2",
    "modulo": 2,
    "numero": 2,
-   "titulo": "Algoritmo, modelo e treinamento",
-   "texto": "Algoritmo é um conjunto de procedimentos. Modelo é uma estrutura matemática ou computacional cujos parâmetros podem ser ajustados no treinamento. Durante esse processo, o sistema compara respostas com exemplos, calcula erros e ajusta seus parâmetros. Depois, o modelo pode ser usado em novos casos.",
-   "esquema": [
-    "Exemplos",
-    "Treinamento",
-    "Modelo ajustado"
-   ],
-   "na_pratica": "Mostrar várias mensagens rotuladas como “spam” e “não spam” ajuda um classificador a estimar a categoria de novas mensagens.",
-   "sua_vez": "Desenhe o fluxo: exemplos → treinamento → modelo → nova entrada → saída. Marque onde a avaliação humana deve ocorrer.",
-   "lembrete": "Não é necessário revelar dados pessoais para aprender esses conceitos."
+   "titulo": "Algoritmo, modelo e treinamento"
   },
   {
    "id": "m2l3",
    "modulo": 2,
    "numero": 3,
-   "titulo": "Reconhecer padrões e prever",
-   "texto": "A IA aprende relações estatísticas; ela não vê o mundo como uma pessoa. Uma classificação indica uma categoria provável, e uma previsão estima algo com base em padrões do passado. O desempenho precisa ser medido com exemplos não usados no treinamento, pois memorizar exercícios não garante bom resultado diante de situações novas.",
-   "esquema": [
-    "Dados de treino",
-    "Teste independente",
-    "Previsão provável"
-   ],
-   "na_pratica": "Acertar todas as fotos do próprio treino não prova que o reconhecedor funcionará em uma nova feira.",
-   "sua_vez": "Explique por que separar exemplos de treinamento e de teste é importante.",
-   "lembrete": "Previsão não é certeza. Resultados devem ser interpretados com contexto."
+   "titulo": "Reconhecer padrões e prever"
   },
   {
    "id": "m2l4",
    "modulo": 2,
    "numero": 4,
-   "titulo": "Como funcionam modelos de linguagem",
-   "texto": "Modelos de linguagem processam sequências de texto e estimam quais partes da linguagem são mais prováveis em determinado contexto. Modelos grandes podem produzir respostas úteis, mas não consultam automaticamente a verdade de cada frase. Dependendo da ferramenta, podem ou não acessar fontes externas e dados atualizados.",
-   "esquema": [
-    "Contexto",
-    "Resposta provável",
-    "Confirmar fontes"
-   ],
-   "na_pratica": "Um modelo pode gerar uma referência bibliográfica que parece autêntica, mas que não existe.",
-   "sua_vez": "Peça a um colega que invente uma frase plausível porém falsa. Discuta por que plausibilidade não é prova.",
-   "lembrete": "Sempre confira nomes, números, citações e referências de respostas geradas."
+   "titulo": "Como funcionam modelos de linguagem"
   },
   {
    "id": "m2l5",
    "modulo": 2,
    "numero": 5,
-   "titulo": "Viés e avaliação de qualidade",
-   "texto": "Viés é uma tendência sistemática a favorecer, omitir ou representar mal alguns casos. Ele pode surgir dos dados, das escolhas de desenvolvimento e do uso da ferramenta. Avaliar um modelo exige observar acertos, tipos de erro, públicos afetados e possibilidade de contestação.",
-   "esquema": [
-    "Quem participou?",
-    "Quem ficou de fora?",
-    "Auditar resultado"
-   ],
-   "na_pratica": "Um sistema de seleção de candidatos precisa ser analisado para evitar reproduzir desigualdades presentes no histórico de contratações.",
-   "sua_vez": "Crie uma lista de cinco perguntas de auditoria: quem foi representado, quem ficou de fora, como medir erros, quem revisa e como corrigir?",
-   "lembrete": "Uma precisão média elevada pode esconder falhas graves em determinados grupos."
+   "titulo": "Viés e avaliação de qualidade"
   },
   {
    "id": "m3l1",
    "modulo": 3,
    "numero": 1,
-   "titulo": "Estudar com perguntas melhores",
-   "texto": "Uma IA pode transformar um conteúdo em perguntas de revisão, explicar termos difíceis e propor exercícios. Para estudar de verdade, o aluno deve tentar responder antes de consultar a explicação. A tecnologia pode apoiar o método de estudo, mas não substitui leitura, exercício e diálogo com educadores.",
-   "esquema": [
-    "Ler e perguntar",
-    "Praticar",
-    "Aprender"
-   ],
-   "na_pratica": "Depois de ler um texto de Geografia, peça cinco questões comentadas e identifique por que cada alternativa errada não serve.",
-   "sua_vez": "Escolha um tema do seu material escolar e elabore três perguntas: uma de memória, uma de comparação e outra de aplicação.",
-   "lembrete": "Use a IA como apoio ao raciocínio, não como atalho para copiar trabalhos."
+   "titulo": "Estudar com perguntas melhores"
   },
   {
    "id": "m3l2",
    "modulo": 3,
    "numero": 2,
-   "titulo": "Escrever e revisar com responsabilidade",
-   "texto": "Ferramentas de IA podem sugerir títulos, corrigir clareza e organizar tópicos. O autor continua responsável por conferir fatos, citar fontes utilizadas e respeitar regras da instituição. Um bom fluxo de trabalho envolve escrever um rascunho próprio, pedir comentários específicos e reescrever conscientemente.",
-   "esquema": [
-    "Rascunho próprio",
-    "Sugestões da IA",
-    "Autoria humana"
-   ],
-   "na_pratica": "“aponte trechos pouco claros e explique a razão, sem alterar minhas ideias” preserva melhor a autoria do estudante.",
-   "sua_vez": "Escreva um parágrafo de 80 palavras e monte um pedido de revisão que não solicite a redação completa por você.",
-   "lembrete": "Nunca atribua a si uma pesquisa, uma entrevista ou uma fonte que não realizou ou consultou."
+   "titulo": "Escrever e revisar com responsabilidade"
   },
   {
    "id": "m3l3",
    "modulo": 3,
    "numero": 3,
-   "titulo": "Planejamento e produtividade",
-   "texto": "Uma IA pode apoiar a criação de agendas, listas de tarefas, checklists e roteiros. Para funcionar, a tarefa precisa ter contexto, prazo e prioridade. Não inclua senhas, dados bancários ou informações pessoais de terceiros no pedido. Antes de adotar o planejamento, examine se ele cabe na rotina real.",
-   "esquema": [
-    "Definir tarefa",
-    "Organizar etapas",
-    "Revisar entrega"
-   ],
-   "na_pratica": "“organize minhas quatro tarefas de hoje em blocos de 25 minutos, com intervalos, sem ultrapassar duas horas”.",
-   "sua_vez": "Planeje um período de estudos com três tarefas e compare a proposta com o tempo realmente disponível.",
-   "lembrete": "Plano sugerido por algoritmo não conhece suas condições sem que você as descreva."
+   "titulo": "Planejamento e produtividade"
   },
   {
    "id": "m3l4",
    "modulo": 3,
    "numero": 4,
-   "titulo": "IA em pequenos negócios",
-   "texto": "Um pequeno negócio pode usar IA para revisar descrições de produtos, preparar perguntas frequentes, comparar ideias de divulgação e organizar tarefas administrativas. Preços, prazos, legislação e promessas comerciais devem ser conferidos. Informações sobre clientes requerem proteção especial.",
-   "esquema": [
-    "Descrição de produto",
-    "Risco e qualidade",
-    "Revisão final"
-   ],
-   "na_pratica": "Um produtor de mudas pode criar um catálogo descritivo, mas precisa conferir espécies, valores e instruções de cultivo.",
-   "sua_vez": "Descreva um serviço local e escreva um texto curto de apresentação sem promessas enganosas.",
-   "lembrete": "Nunca invente depoimentos de clientes, resultados garantidos ou certificações."
+   "titulo": "IA em pequenos negócios"
   },
   {
    "id": "m3l5",
    "modulo": 3,
    "numero": 5,
-   "titulo": "Acessibilidade e inclusão",
-   "texto": "A IA pode apoiar legendagem, transcrição, leitura de textos e adaptação de linguagem. Nenhuma ferramenta é perfeita: legendas podem trocar palavras e descrições podem omitir aspectos relevantes. É importante testar com pessoas usuárias e oferecer alternativas não digitais quando necessário.",
-   "esquema": [
-    "Texto",
-    "Legenda acessível",
-    "Revisão inclusiva"
-   ],
-   "na_pratica": "Transformar instruções longas em passos objetivos ajuda participantes com diferentes necessidades de leitura.",
-   "sua_vez": "Reescreva um aviso complicado em cinco instruções claras. Confira se a informação importante foi preservada.",
-   "lembrete": "Inclusão exige ouvir quem utilizará a ferramenta; não basta presumir necessidades."
+   "titulo": "Acessibilidade e inclusão"
   },
   {
    "id": "m4l1",
    "modulo": 4,
    "numero": 1,
-   "titulo": "O que é um prompt?",
-   "texto": "Prompt é uma instrução enviada a um sistema de IA. Pedidos vagos podem gerar respostas superficiais ou fora do objetivo. Pedidos claros informam o que deve ser produzido, para quem, em que formato e com quais limites. Um bom comando não precisa ser longo: precisa ser inequívoco.",
-   "esquema": [
-    "Pedir uma tarefa",
-    "Adicionar contexto",
-    "Definir formato"
-   ],
-   "na_pratica": "Exemplo fraco: “fale sobre energia”. Exemplo melhor: “explique energia solar para o 8º ano, em 150 palavras e com dois exemplos do cotidiano”.",
-   "sua_vez": "Transforme três comandos vagos em comandos que incluam objetivo, público e formato.",
-   "lembrete": "Especificidade melhora utilidade, mas não impede erros factuais."
+   "titulo": "O que é um prompt?"
   },
   {
    "id": "m4l2",
    "modulo": 4,
    "numero": 2,
-   "titulo": "Objetivo, contexto e público",
-   "texto": "Antes de escrever, responda a três perguntas: o que preciso, por que preciso e quem usará o resultado? Contexto evita que o sistema suponha informações importantes. Ao mesmo tempo, forneça apenas dados necessários e substitua exemplos sensíveis por dados fictícios.",
-   "esquema": [
-    "Pedido genérico",
-    "Objetivo claro",
-    "Resposta útil"
-   ],
-   "na_pratica": "“crie um roteiro de estudo de 30 minutos para uma turma do 9º ano que está aprendendo escalas cartográficas”.",
-   "sua_vez": "Crie uma instrução que informe assunto, série, duração, objetivo de aprendizagem e linguagem desejada.",
-   "lembrete": "Contexto útil não significa expor nomes, documentos, diagnósticos ou notas de alunos."
+   "titulo": "Objetivo, contexto e público"
   },
   {
    "id": "m4l3",
    "modulo": 4,
    "numero": 3,
-   "titulo": "Formato e critérios de qualidade",
-   "texto": "Peça respostas em etapas, tabelas, perguntas, listas de verificação ou modelos quando isso facilitar o uso. Acrescente critérios observáveis: extensão, nível de linguagem, exemplos, restrições e necessidade de indicar incertezas. Quanto mais crítica a tarefa, maior a necessidade de verificação independente.",
-   "esquema": [
-    "Quem vai ler?",
-    "O que precisa?",
-    "Qual formato?"
-   ],
-   "na_pratica": "“monte uma tabela com problema, solução possível, risco e forma de validar, sem inventar fontes”.",
-   "sua_vez": "Escreva um prompt que peça uma comparação em tabela entre dois métodos de estudo.",
-   "lembrete": "Uma tabela organizada pode conter informações erradas: confira conteúdo e não apenas aparência."
+   "titulo": "Formato e critérios de qualidade"
   },
   {
    "id": "m4l4",
    "modulo": 4,
    "numero": 4,
-   "titulo": "Revisar o resultado e pedir melhorias",
-   "texto": "O primeiro retorno pode ser apenas um rascunho. Identifique trechos confusos, informações sem fonte e passos ausentes. Depois, solicite ajustes precisos: simplificar a linguagem, mostrar cálculos, corrigir o público-alvo ou apresentar hipóteses alternativas. Compare versões antes de escolher.",
-   "esquema": [
-    "Texto bruto",
-    "Lista ou tabela",
-    "Facilitar leitura"
-   ],
-   "na_pratica": "“na segunda resposta, destaque o que mudou e explique por que a explicação ficou mais adequada ao 7º ano”.",
-   "sua_vez": "Faça duas versões de um comando para o mesmo objetivo e registre o que melhorou.",
-   "lembrete": "Um modelo pode manter erros durante revisões; sempre faça conferência externa."
+   "titulo": "Revisar o resultado e pedir melhorias"
   },
   {
    "id": "m4l5",
    "modulo": 4,
    "numero": 5,
-   "titulo": "Prompt com checagem de fatos",
-   "texto": "Comandos bem planejados podem pedir que a ferramenta separe fatos, hipóteses e dúvidas. Entretanto, pedir “traga fontes” não garante que as fontes existam. Antes de publicar, busque documentos primários, confirme datas e compare informações relevantes.",
-   "esquema": [
-    "Versão inicial",
-    "Feedback específico",
-    "Versão melhorada"
-   ],
-   "na_pratica": "“resuma o tema e marque os pontos que dependem de consulta a uma fonte oficial; não invente referências”.",
-   "sua_vez": "Elabore um pedido sobre um tema histórico que obrigue a indicar informações incertas e itens que precisam de fonte.",
-   "lembrete": "Não publique citações, dados ou normas sem conferir os documentos originais."
+   "titulo": "Prompt com checagem de fatos"
   },
   {
    "id": "m5l1",
    "modulo": 5,
    "numero": 1,
-   "titulo": "Proteção de dados pessoais",
-   "texto": "Evite enviar a ferramentas externas senhas, documentos, endereço completo, informações médicas, dados de alunos ou arquivos privados sem autorização e avaliação de risco. Mesmo conteúdos aparentemente simples podem identificar pessoas quando combinados. Prefira dados fictícios para exercícios e leia as regras de privacidade do serviço utilizado.",
-   "esquema": [
-    "Dados pessoais",
-    "Minimização",
-    "Privacidade"
-   ],
-   "na_pratica": "Em vez de colar a lista real de estudantes e suas notas, use uma tabela inventada para estudar gráficos.",
-   "sua_vez": "Reescreva um pedido que usa nomes e notas reais, substituindo as informações por exemplos fictícios.",
-   "lembrete": "Privacidade deve ser planejada antes do envio: apagar uma mensagem depois pode não reverter seu"
+   "titulo": "Proteção de dados pessoais"
   },
   {
    "id": "m5l2",
    "modulo": 5,
    "numero": 2,
-   "titulo": "Desinformação e alucinações",
-   "texto": "IA generativa pode produzir afirmações falsas com segurança aparente. Isso ocorre porque gerar texto coerente é diferente de comprovar um fato. Nas redes sociais, imagens e áudios sintéticos também podem ser manipulados para causar confusão. Verificar fonte, data, contexto e evidências é essencial.",
-   "esquema": [
-    "Imagem realista",
-    "Origem e contexto",
-    "Verificação"
-   ],
-   "na_pratica": "Uma notícia com foto real pode trazer legenda falsa, ou uma imagem sintética pode representar evento inexistente.",
-   "sua_vez": "Escolha uma alegação hipotética e escreva quatro etapas para checá-la antes de compartilhar.",
-   "lembrete": "Não trate fluência e aparência realista como evidência."
+   "titulo": "Desinformação e alucinações"
   },
   {
    "id": "m5l3",
    "modulo": 5,
    "numero": 3,
-   "titulo": "Direitos autorais e transparência",
-   "texto": "Antes de reproduzir texto, imagem ou música, verifique permissões e licenças. O uso de IA não elimina a responsabilidade pelo conteúdo publicado. Informe de modo adequado quando conteúdo artificial possa induzir o público a imaginar um registro real. Regras de escola ou trabalho podem exigir declaração de uso de ferramentas.",
-   "esquema": [
-    "Texto gerado",
-    "Informação incerta",
-    "Fonte confirmada"
-   ],
-   "na_pratica": "Ilustração gerada digitalmente não deve ser apresentada como fotografia documental de um acontecimento.",
-   "sua_vez": "Crie uma legenda transparente para uma imagem ilustrativa produzida com IA.",
-   "lembrete": "Não publique dados, obras protegidas ou imagens de terceiros sem avaliar as permissões aplicáveis."
+   "titulo": "Direitos autorais e transparência"
   },
   {
    "id": "m5l4",
    "modulo": 5,
    "numero": 4,
-   "titulo": "Discriminação e decisões justas",
-   "texto": "Resultados podem reproduzir preconceitos presentes nos dados ou no contexto. Em decisões sobre emprego, educação, saúde e benefícios, a revisão humana e a possibilidade de contestação são fundamentais. Avaliar impactos requer considerar quem pode ser prejudicado, que dados foram usados e como os erros serão corrigidos.",
-   "esquema": [
-    "Obra original",
-    "Permissão de uso",
-    "Transparência"
-   ],
-   "na_pratica": "Um algoritmo não deve decidir sozinho pela reprovação de um estudante ou exclusão de um candidato.",
-   "sua_vez": "Descreva uma decisão importante e indique pelo menos três controles humanos necessários.",
-   "lembrete": "Automatizar uma decisão pode amplificar injustiças em grande escala."
+   "titulo": "Discriminação e decisões justas"
   },
   {
    "id": "m5l5",
    "modulo": 5,
    "numero": 5,
-   "titulo": "Uso seguro com estudantes",
-   "texto": "Ferramentas de IA precisam ser adequadas à idade e ao contexto pedagógico. Para estudantes do ensino fundamental, planeje atividades mediadas por educadores; use exemplos simulados em vez de exigir contas em serviços externos. Desenvolva pensamento crítico, colaboração, autoria e respeito às diferenças.",
-   "esquema": [
-    "Decisão sensível",
-    "Revisão humana",
-    "Direitos protegidos"
-   ],
-   "na_pratica": "Uma turma pode debater respostas impressas de uma IA e verificar seus erros sem cada criança precisar ter conta própria.",
-   "sua_vez": "Planeje uma atividade coletiva sem cadastro externo em que estudantes avaliem duas explicações sobre o mesmo tema.",
-   "lembrete": "A mediação humana e a proteção dos estudantes têm prioridade sobre a novidade tecnológica."
+   "titulo": "Uso seguro com estudantes"
   },
   {
    "id": "m6l1",
    "modulo": 6,
    "numero": 1,
-   "titulo": "Escolher um problema real",
-   "texto": "Um bom projeto começa com problema pequeno e público definido. Pergunte quem precisa da solução, qual dificuldade encontra e como reconhecer uma melhoria. Não comece escolhendo ferramenta ou aplicativo. Primeiro defina uma meta que possa ser verificada na prática.",
-   "esquema": [
-    "Definir problema",
-    "Planejar solução",
-    "Testar projeto"
-   ],
-   "na_pratica": "Organizar uma cartilha simples sobre coleta seletiva é mais viável como projeto inicial do que automatizar toda a gestão de resíduos do município.",
-   "sua_vez": "Preencha: problema, público, objetivo, resultado desejado e limites do projeto.",
-   "lembrete": "Um problema bem descrito diminui desperdício de tempo e de recursos."
+   "titulo": "Escolher um problema real"
   },
   {
    "id": "m6l2",
    "modulo": 6,
    "numero": 2,
-   "titulo": "Planejar antes de executar",
-   "texto": "Divida o trabalho em etapas: levantar informações, planejar conteúdo, produzir um protótipo, testar com pessoas e revisar. Indique responsável por cada etapa e quais fontes serão consultadas. Planejar aumenta a chance de terminar com algo útil.",
-   "esquema": [
-    "Objetivo concreto",
-    "Critérios claros",
-    "Verificar resultado"
-   ],
-   "na_pratica": "Uma cartilha de hortas pode começar por uma lista de práticas, seguida de revisão por alguém com conhecimento local.",
-   "sua_vez": "Monte uma sequência de cinco tarefas com responsável, prazo e evidência de conclusão.",
-   "lembrete": "Não peça à IA que invente resultados de testes ou relatos de participantes."
+   "titulo": "Planejar antes de executar"
   },
   {
    "id": "m6l3",
    "modulo": 6,
    "numero": 3,
-   "titulo": "Criar com responsabilidade",
-   "texto": "Use prompts claros para criar versões iniciais de roteiros, perguntas, textos acessíveis ou checklists. Faça adaptações ao contexto local, corrija termos inadequados e substitua informações que não foram confirmadas. Guarde registro do que veio de fontes e do que foi apenas sugerido.",
-   "esquema": [
-    "Fontes e dados",
-    "Revisar material",
-    "Reconhecer limites"
-   ],
-   "na_pratica": "Antes de divulgar um guia de plantio, confira espécies, clima, doses e orientações com fontes técnicas confiáveis.",
-   "sua_vez": "Escreva o prompt principal do seu projeto e uma lista do que deverá ser revisado manualmente.",
-   "lembrete": "Em saúde, direito, finanças ou segurança, informações geradas exigem confirmação especializada."
+   "titulo": "Criar com responsabilidade"
   },
   {
    "id": "m6l4",
    "modulo": 6,
    "numero": 4,
-   "titulo": "Testar com critérios",
-   "texto": "Teste se o resultado atende ao objetivo, é compreensível e não contém erros críticos. Peça comentários de pessoas representativas do público-alvo, sem coletar dados privados desnecessários. Registre o que funcionou, o que falhou e o que foi modificado.",
-   "esquema": [
-    "Testar com pessoas",
-    "Registrar erros",
-    "Corrigir falhas"
-   ],
-   "na_pratica": "Duas pessoas podem testar se um folheto tem letras legíveis, linguagem simples e instruções realmente executáveis.",
-   "sua_vez": "Crie cinco critérios de avaliação do seu projeto e simule uma rodada de revisão.",
-   "lembrete": "Avaliação precisa considerar qualidade e segurança, não apenas beleza visual."
+   "titulo": "Testar com critérios"
   },
   {
    "id": "m6l5",
    "modulo": 6,
    "numero": 5,
-   "titulo": "Apresentar e melhorar",
-   "texto": "O projeto final deve informar problema, público, método, material produzido, evidências e limitações. Conte o que foi feito de verdade, sem exagerar impacto. Liste uma próxima melhoria possível e convide pessoas responsáveis a revisar o conteúdo antes de sua aplicação prática.",
-   "esquema": [
-    "Mostrar método",
-    "Mostrar evidência",
-    "Melhoria contínua"
-   ],
-   "na_pratica": "“produzimos um modelo de guia; ele ainda precisa de validação técnica” comunica avanço sem sugerir que já houve aprovação.",
-   "sua_vez": "Elabore uma apresentação de um minuto e um resumo escrito com as seis partes do projeto.",
-   "lembrete": "Apresentar limitações é sinal de responsabilidade, não de fracasso."
+   "titulo": "Apresentar e melhorar"
   }
  ]
 }

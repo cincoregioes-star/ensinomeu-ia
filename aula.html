@@ -87,6 +87,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const mod = d.modulos.find((m) => m.numero === atual.mod);
 
+  // Conteúdo protegido: vem do banco, que só entrega o que o aluno pode ver
+  const { data: item, error: erroItem } = await sb.from('conteudo').select('dados').eq('curso', slug).eq('item', atual.id).maybeSingle();
+  if (erroItem || !item) {
+    area.innerHTML = `<div class="aviso erro">Não foi possível carregar este conteúdo. Verifique sua internet e atualize a página.${u ? '' : ' Se o problema continuar, <a href="entrar.html">entre na sua conta</a>.'}</div>` + rodapeNav();
+    return;
+  }
+  const conteudo = item.dados;
+
   async function concluir(licaoId) {
     if (!u) return;
     if (prog.licoes.has(licaoId)) return;
@@ -95,7 +103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   if (atual.tipo === 'licao') {
-    const l = d.licoes.find((x) => x.id === atual.id);
+    const l = Object.assign({ id: atual.id, modulo: atual.mod, numero: d.licoes.find((x) => x.id === atual.id).numero }, conteudo);
     document.title = l.titulo + ' · EnsinoMeu IA';
     area.innerHTML = `
       <p class="pequeno" style="font-weight:800;color:var(--laranja-esc);letter-spacing:.03em;margin:0">MÓDULO ${l.modulo} · LIÇÃO ${l.numero} · ${esc(mod.titulo.toUpperCase())}</p>
@@ -124,7 +132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   if (atual.tipo === 'missao') {
-    const ms = mod.missao || { titulo: 'Missão', tarefa: '', dica: '' };
+    const ms = conteudo;
     document.title = 'Missão ' + mod.numero + ' · EnsinoMeu IA';
     area.innerHTML = `
       <p class="pequeno" style="font-weight:800;color:var(--laranja-esc);margin:0">MÓDULO ${mod.numero} · MISSÃO</p>
@@ -139,7 +147,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Quiz
   document.title = 'Quiz do módulo ' + mod.numero + ' · EnsinoMeu IA';
-  const qs = mod.questoes;
+  const qs = conteudo.questoes;
   let i = 0, acertos = 0;
   const anteriorRes = prog.quizzes[mod.numero];
   function tela() {

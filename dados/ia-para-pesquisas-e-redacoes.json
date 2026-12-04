@@ -1,0 +1,290 @@
+{
+ "slug": "ia-para-pesquisas-e-redacoes",
+ "titulo": "IA para Pesquisas e Redações",
+ "horas": 20,
+ "nivel": "Intermediário",
+ "resumo": "Da pergunta de pesquisa à redação final: fontes, citações, leitura crítica, argumentação, revisão e integridade, com IA como apoio.",
+ "para_quem": [
+  "Estudantes do ensino médio, ENEM e faculdade",
+  "Quem escreve trabalhos, relatórios e redações",
+  "Quem quer usar IA na pesquisa com ética e fontes confiáveis"
+ ],
+ "aulas_gratis": [
+  "m1l1",
+  "m1l2"
+ ],
+ "modulos": [
+  {
+   "numero": 1,
+   "titulo": "Perguntas de pesquisa e planejamento",
+   "descricao": "Toda boa pesquisa começa com uma pergunta possível de responder. Aqui você aprende a recortar o tema, definir objetivos e planejar o tempo.",
+   "horas": 3,
+   "licoes": [
+    "m1l1",
+    "m1l2",
+    "m1l3",
+    "m1l4",
+    "m1l5"
+   ],
+   "missao_titulo": "Projeto de pesquisa em uma página",
+   "n_questoes": 10
+  },
+  {
+   "numero": 2,
+   "titulo": "Fontes, citações e rastreabilidade",
+   "descricao": "Encontrar a fonte certa, conferir o que a IA cita, parafrasear com atribuição e deixar registrado de onde veio cada informação.",
+   "horas": 3,
+   "licoes": [
+    "m2l1",
+    "m2l2",
+    "m2l3",
+    "m2l4",
+    "m2l5"
+   ],
+   "missao_titulo": "Dossiê de três fontes verificadas",
+   "n_questoes": 10
+  },
+  {
+   "numero": 3,
+   "titulo": "Leitura crítica e síntese de evidências",
+   "descricao": "Interpretar números, comparar estudos diferentes, evitar viés de confirmação e não confundir associação com causa.",
+   "horas": 3,
+   "licoes": [
+    "m3l1",
+    "m3l2",
+    "m3l3",
+    "m3l4",
+    "m3l5"
+   ],
+   "missao_titulo": "Síntese sem distorção",
+   "n_questoes": 10
+  },
+  {
+   "numero": 4,
+   "titulo": "Estrutura e argumentação da redação",
+   "descricao": "Tese clara, argumentos ligados à tese, contra-argumentos honestos e conclusão sem exageros. A IA como revisora, não como autora.",
+   "horas": 4,
+   "licoes": [
+    "m4l1",
+    "m4l2",
+    "m4l3",
+    "m4l4",
+    "m4l5"
+   ],
+   "missao_titulo": "Redação com contra-argumento",
+   "n_questoes": 10
+  },
+  {
+   "numero": 5,
+   "titulo": "Revisão, estilo e acessibilidade",
+   "descricao": "Revisar na ordem certa, simplificar sem perder informação, escrever para leitores de tela e manter a voz de quem fala.",
+   "horas": 3,
+   "licoes": [
+    "m5l1",
+    "m5l2",
+    "m5l3",
+    "m5l4",
+    "m5l5"
+   ],
+   "missao_titulo": "Oficina de edição acessível",
+   "n_questoes": 10
+  },
+  {
+   "numero": 6,
+   "titulo": "Integridade, publicação e portfólio",
+   "descricao": "Declarar o uso de IA, proteger dados, corrigir erros publicados e montar um portfólio de escrita e pesquisa que mereça confiança.",
+   "horas": 4,
+   "licoes": [
+    "m6l1",
+    "m6l2",
+    "m6l3",
+    "m6l4",
+    "m6l5"
+   ],
+   "missao_titulo": "Portfólio de pesquisa responsável",
+   "n_questoes": 10
+  }
+ ],
+ "licoes": [
+  {
+   "id": "m1l1",
+   "modulo": 1,
+   "numero": 1,
+   "titulo": "Do tema à pergunta"
+  },
+  {
+   "id": "m1l2",
+   "modulo": 1,
+   "numero": 2,
+   "titulo": "Não começar pela conclusão"
+  },
+  {
+   "id": "m1l3",
+   "modulo": 1,
+   "numero": 3,
+   "titulo": "Objetivo, justificativa e variáveis"
+  },
+  {
+   "id": "m1l4",
+   "modulo": 1,
+   "numero": 4,
+   "titulo": "Limites éticos e de dados"
+  },
+  {
+   "id": "m1l5",
+   "modulo": 1,
+   "numero": 5,
+   "titulo": "Cronograma com tempo para conferir"
+  },
+  {
+   "id": "m2l1",
+   "modulo": 2,
+   "numero": 1,
+   "titulo": "A fonte mais direta"
+  },
+  {
+   "id": "m2l2",
+   "modulo": 2,
+   "numero": 2,
+   "titulo": "DOI, títulos e leituras de verdade"
+  },
+  {
+   "id": "m2l3",
+   "modulo": 2,
+   "numero": 3,
+   "titulo": "Paráfrase, citação e atribuição"
+  },
+  {
+   "id": "m2l4",
+   "modulo": 2,
+   "numero": 4,
+   "titulo": "Matriz de fontes"
+  },
+  {
+   "id": "m2l5",
+   "modulo": 2,
+   "numero": 5,
+   "titulo": "Rastreabilidade e arquivos"
+  },
+  {
+   "id": "m3l1",
+   "modulo": 3,
+   "numero": 1,
+   "titulo": "O que os números realmente dizem"
+  },
+  {
+   "id": "m3l2",
+   "modulo": 3,
+   "numero": 2,
+   "titulo": "Comparar estudos diferentes"
+  },
+  {
+   "id": "m3l3",
+   "modulo": 3,
+   "numero": 3,
+   "titulo": "Quem ficou de fora da amostra"
+  },
+  {
+   "id": "m3l4",
+   "modulo": 3,
+   "numero": 4,
+   "titulo": "Viés de confirmação"
+  },
+  {
+   "id": "m3l5",
+   "modulo": 3,
+   "numero": 5,
+   "titulo": "Associação não é causa"
+  },
+  {
+   "id": "m4l1",
+   "modulo": 4,
+   "numero": 1,
+   "titulo": "Tese defensável"
+  },
+  {
+   "id": "m4l2",
+   "modulo": 4,
+   "numero": 2,
+   "titulo": "Dado com interpretação"
+  },
+  {
+   "id": "m4l3",
+   "modulo": 4,
+   "numero": 3,
+   "titulo": "Contra-argumentos honestos"
+  },
+  {
+   "id": "m4l4",
+   "modulo": 4,
+   "numero": 4,
+   "titulo": "Conclusões proporcionais"
+  },
+  {
+   "id": "m4l5",
+   "modulo": 4,
+   "numero": 5,
+   "titulo": "Texto eloquente, citação fantasma"
+  },
+  {
+   "id": "m5l1",
+   "modulo": 5,
+   "numero": 1,
+   "titulo": "A ordem da revisão"
+  },
+  {
+   "id": "m5l2",
+   "modulo": 5,
+   "numero": 2,
+   "titulo": "Simplificar sem perder o essencial"
+  },
+  {
+   "id": "m5l3",
+   "modulo": 5,
+   "numero": 3,
+   "titulo": "Escrever para leitores de tela"
+  },
+  {
+   "id": "m5l4",
+   "modulo": 5,
+   "numero": 4,
+   "titulo": "Clareza na frase"
+  },
+  {
+   "id": "m5l5",
+   "modulo": 5,
+   "numero": 5,
+   "titulo": "A voz de quem fala"
+  },
+  {
+   "id": "m6l1",
+   "modulo": 6,
+   "numero": 1,
+   "titulo": "Declarar o uso de IA"
+  },
+  {
+   "id": "m6l2",
+   "modulo": 6,
+   "numero": 2,
+   "titulo": "Imagens e reproduções"
+  },
+  {
+   "id": "m6l3",
+   "modulo": 6,
+   "numero": 3,
+   "titulo": "Dados pessoais na pesquisa"
+  },
+  {
+   "id": "m6l4",
+   "modulo": 6,
+   "numero": 4,
+   "titulo": "Quando o erro já foi publicado"
+  },
+  {
+   "id": "m6l5",
+   "modulo": 6,
+   "numero": 5,
+   "titulo": "Portfólio honesto"
+  }
+ ]
+}

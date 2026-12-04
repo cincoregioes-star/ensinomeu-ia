@@ -38,18 +38,12 @@
       <h3>O que esperar</h3>
       <p>Lições curtas com um exemplo do dia a dia, um esquema visual, uma tarefa para você fazer e um lembrete importante. No fim de cada módulo, uma missão prática e um quiz de 10 questões com resposta comentada.</p>
       <h3>Para quem é</h3>
-      <ul class="lista-check"><li>Estudantes do 5º ano ao ensino médio</li><li>Adultos que estão começando com IA</li><li>Quem quer usar IA com segurança, sem cair em golpes nem em informação falsa</li></ul>
+<ul class="lista-check" id="para-quem"></ul>
       <h3>Pré-requisitos</h3>
       <p>Saber ler e usar o celular ou o computador. Não precisa pagar nenhuma ferramenta de IA.</p>
 
       <h2 style="margin-top:40px">O que você vai aprender</h2>
-      <ul class="lista-check">
-        <li>Explicar o que é IA e o que não é</li>
-        <li>Reconhecer limites e riscos de respostas automáticas</li>
-        <li>Escrever pedidos (prompts) claros, com contexto e formato</li>
-        <li>Conferir fatos, fontes, privacidade e direitos autorais</li>
-        <li>Planejar um pequeno projeto com IA e revisão humana</li>
-      </ul>
+      <ul class="lista-check" id="aprender"></ul>
 
       <h2 style="margin-top:40px" id="conteudo-curso">Conteúdo</h2>
       <div id="modulos"></div>
@@ -88,10 +82,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('#migalha').textContent = d.titulo;
   $('#titulo').textContent = d.titulo;
   $('#nivel').textContent = d.nivel;
-  $('#resumo').textContent = 'Entenda o que é inteligência artificial, como ela aprende, como pedir bem, como se proteger e como criar um projeto útil, com linguagem simples e exemplos reais.';
-  const nQ = d.modulos.reduce((s, m) => s + m.questoes.length, 0);
+  $('#resumo').textContent = d.resumo;
+  const nQ = d.modulos.reduce((s, m) => s + m.n_questoes, 0);
   $('#numeros').innerHTML = [d.modulos.length + ' módulos', d.licoes.length + ' lições', nQ + ' questões', d.modulos.length + ' missões', d.horas + ' horas', 'Certificado'].map((t) => '<span>' + esc(t) + '</span>').join('<span aria-hidden="true">·</span>');
   $('#cert-licoes').textContent = d.licoes.length;
+  $('#para-quem').innerHTML = (d.para_quem || []).map((t) => '<li>' + esc(t) + '</li>').join('');
+  $('#aprender').innerHTML = d.modulos.map((m) => '<li><strong>' + esc(m.titulo) + ':</strong> ' + esc(m.descricao) + '</li>').join('');
   $('#lateral-preco').textContent = 'Curso completo: ' + C.precos.estudanteMensal + ' ou ' + C.precos.estudanteAnual + '.';
 
   const u = await usuario();
@@ -131,8 +127,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <summary><span>Módulo ${m.numero} · ${esc(m.titulo)}</span><span class="pequeno muted">${m.horas || ''} h · ${m.licoes.length} lições</span></summary>
       <p class="muted" style="padding:0 18px;margin:0 0 10px">${esc(m.descricao)}</p>
       ${itens}
-      <div class="licao-item"><a href="aula.html?c=${encodeURIComponent(slug)}&amp;missao=${m.numero}">Missão: ${esc(m.missao ? m.missao.titulo : '')}</a></div>
-      <div class="licao-item"><a href="aula.html?c=${encodeURIComponent(slug)}&amp;quiz=${m.numero}">Quiz do módulo (${m.questoes.length} questões)</a>${qtag}</div>
+      <div class="licao-item"><a href="aula.html?c=${encodeURIComponent(slug)}&amp;missao=${m.numero}">Missão: ${esc(m.missao_titulo)}</a></div>
+      <div class="licao-item"><a href="aula.html?c=${encodeURIComponent(slug)}&amp;quiz=${m.numero}">Quiz do módulo (${m.n_questoes} questões)</a>${qtag}</div>
     </details>`;
   }).join('');
 });

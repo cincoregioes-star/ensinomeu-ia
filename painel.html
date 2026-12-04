@@ -28,17 +28,13 @@
     <h1 id="ola">Meu painel</h1>
     <p class="muted" id="sub"></p>
 
-    <div class="grade" style="align-items:start">
-      <section class="cartao" aria-labelledby="t-curso">
-        <h2 id="t-curso" style="font-size:24px">Meu curso</h2>
-        <div id="meu-curso"><p class="muted">Carregando…</p></div>
-      </section>
+    <section aria-labelledby="t-cursos" style="margin-bottom:28px">
+      <h2 id="t-cursos" style="font-size:26px">Meus cursos</h2>
+      <div id="cert-aviso" class="oculto" role="status"></div>
+      <div class="grade" id="meus-cursos"><p class="muted">Carregando…</p></div>
+    </section>
 
-      <section class="cartao" aria-labelledby="t-cert">
-        <h2 id="t-cert" style="font-size:24px">Certificado</h2>
-        <div id="cert"><p class="muted">Carregando…</p></div>
-        <div id="cert-aviso" class="oculto" role="status"></div>
-      </section>
+    <div class="grade" style="align-items:start">
 
       <section class="cartao" id="plano" aria-labelledby="t-plano">
         <h2 id="t-plano" style="font-size:24px">Meu plano</h2>
@@ -93,23 +89,39 @@ document.addEventListener('DOMContentLoaded', async () => {
     aviso($('#d-aviso'), 'Dados salvos.', 'ok');
   });
 
-  // Curso
-  const slug = 'ia-do-zero';
-  const d = await curso(slug);
-  const prog = await progresso(slug);
-  const quizOk = d.modulos.filter((m) => prog.quizzes[m.numero] && prog.quizzes[m.numero].acertos / prog.quizzes[m.numero].total >= 0.7).length;
-  const pct = Math.round((prog.licoes.size + quizOk) / (d.licoes.length + d.modulos.length) * 100);
-  const prox = d.licoes.find((l) => !prog.licoes.has(l.id));
-  $('#meu-curso').innerHTML = `
-    <p style="margin:0;font-weight:800">${esc(d.titulo)}</p>
-    <div class="barra" style="margin:10px 0 6px"><span style="width:${pct}%"></span></div>
-    <p class="pequeno muted">${pct}% · ${prog.licoes.size} de ${d.licoes.length} lições · ${quizOk} de ${d.modulos.length} quizzes aprovados</p>
-    <ul style="padding-left:20px;margin:0 0 14px">${d.modulos.map((m) => {
-      const q = prog.quizzes[m.numero];
-      const feitas = m.licoes.filter((id) => prog.licoes.has(id)).length;
-      return `<li>Módulo ${m.numero}: ${feitas}/${m.licoes.length} lições${q ? ' · quiz ' + q.acertos + '/' + q.total : ''}</li>`;
-    }).join('')}</ul>
-    <a class="btn btn-prim" href="${prox ? 'aula.html?c=' + slug + '&l=' + prox.id : 'curso.html?c=' + slug}">${prog.licoes.size ? 'Continuar' : 'Começar'}</a>`;
+  // Cursos
+  const cat = await (await fetch('dados/catalogo.json')).json();
+  const cursos = await Promise.all(cat.cursos.map(async (c) => ({ d: await curso(c.slug), prog: await progresso(c.slug) })));
+  const { data: certs } = await sb.from('certificados').select('*').eq('user_id', u.id);
+  const certDe = (slug) => (certs || []).find((x) => x.curso === slug);
+  const quizOk = (d, prog) => d.modulos.filter((m) => prog.quizzes[m.numero] && prog.quizzes[m.numero].acertos / prog.quizzes[m.numero].total >= 0.7).length;
+  // cursos já começados aparecem primeiro
+  cursos.sort((a, b) => (b.prog.licoes.size > 0) - (a.prog.licoes.size > 0));
+  $('#meus-cursos').innerHTML = cursos.map(({ d, prog }) => {
+    const ok = quizOk(d, prog);
+    const pct = Math.round((prog.licoes.size + ok) / (d.licoes.length + d.modulos.length) * 100);
+    const prox = d.licoes.find((l) => !prog.licoes.has(l.id));
+    const cert = certDe(d.slug);
+    const pronto = prog.licoes.size >= d.licoes.length && ok >= d.modulos.length;
+    const certHtml = cert
+      ? `<p style="margin:10px 0 0"><span class="etiqueta verde">CERTIFICADO</span> <a href="certificado.html?c=${encodeURIComponent(cert.codigo)}">${esc(cert.codigo)}</a></p>`
+      : `<button class="btn ${pronto ? 'btn-prim' : 'btn-sec'}" type="button" data-emitir="${esc(d.slug)}" ${pronto ? '' : 'disabled'} title="${pronto ? '' : 'Conclua as lições e os quizzes (nota mínima 7)'}">Emitir certificado</button>`;
+    return `<div class="cartao plano" style="background:#fff;display:flex;flex-direction:column;gap:8px">
+      <p style="margin:0;font-weight:800">${esc(d.titulo)}</p>
+      <div class="barra"><span style="width:${pct}%"></span></div>
+      <p class="pequeno muted" style="margin:0">${pct}% · ${prog.licoes.size}/${d.licoes.length} lições · ${ok}/${d.modulos.length} quizzes aprovados</p>
+      <div class="linha-flex" style="margin-top:auto">
+        <a class="btn btn-prim" href="${prox ? 'aula.html?c=' + d.slug + '&l=' + prox.id : 'curso.html?c=' + d.slug}">${prog.licoes.size ? 'Continuar' : 'Começar'}</a>
+        ${certHtml}
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('[data-emitir]').forEach((b) => b.addEventListener('click', async () => {
+    b.disabled = true;
+    const { error } = await sb.rpc('emitir_certificado', { p_curso: b.dataset.emitir });
+    if (error) { b.disabled = false; return aviso($('#cert-aviso'), traduzErro(error), 'erro'); }
+    location.reload();
+  }));
 
   // Plano
   const pro = !!(pf && pf.acesso_pro);
@@ -129,47 +141,27 @@ document.addEventListener('DOMContentLoaded', async () => {
       <p class="pequeno muted" style="margin-top:10px">Depois do pagamento, liberamos seu acesso em até 24 horas. Informe o e-mail do cadastro: ${esc(u.email)}</p>`;
   }
 
-  // Certificado
-  async function mostrarCert() {
-    const { data: cert } = await sb.from('certificados').select('*').eq('user_id', u.id).eq('curso', slug).maybeSingle();
-    if (cert) {
-      $('#cert').innerHTML = `<span class="etiqueta verde">EMITIDO</span>
-        <p style="margin-top:10px">${esc(cert.curso_titulo)} · ${cert.horas} horas</p>
-        <p>Código: <strong>${esc(cert.codigo)}</strong></p>
-        <a class="btn btn-prim" href="certificado.html?c=${encodeURIComponent(cert.codigo)}">Ver e imprimir</a>`;
-      return;
-    }
-    const pronto = prog.licoes.size >= d.licoes.length && quizOk >= d.modulos.length;
-    $('#cert').innerHTML = `<p>${pronto ? 'Você concluiu tudo! Emita seu certificado.' : 'Conclua as ' + d.licoes.length + ' lições e os ' + d.modulos.length + ' quizzes (nota mínima 7) para emitir.'}</p>
-      <button class="btn ${pronto ? 'btn-prim' : 'btn-sec'}" type="button" id="emitir" ${pronto ? '' : 'disabled'}>Emitir certificado</button>`;
-    const b = $('#emitir');
-    if (b) b.addEventListener('click', async () => {
-      b.disabled = true;
-      const { error } = await sb.rpc('emitir_certificado', { p_curso: slug });
-      if (error) { b.disabled = false; return aviso($('#cert-aviso'), traduzErro(error), 'erro'); }
-      mostrarCert();
-    });
-  }
-  mostrarCert();
-
   // Responsável: alunos vinculados a este e-mail
   const { data: alunos } = await sb.from('perfis').select('id,nome,data_nascimento,acesso_pro').neq('id', u.id).ilike('email_responsavel', u.email);
   if (alunos && alunos.length) {
     $('#acompanho').classList.remove('oculto');
     const cartoes = await Promise.all(alunos.map(async (a) => {
       const [p, q, c] = await Promise.all([
-        sb.from('progresso').select('licao', { count: 'exact', head: true }).eq('user_id', a.id).eq('curso', slug),
-        sb.from('quiz_resultados').select('modulo,acertos,total').eq('user_id', a.id).eq('curso', slug),
-        sb.from('certificados').select('codigo').eq('user_id', a.id).eq('curso', slug).maybeSingle()
+        sb.from('progresso').select('curso,licao').eq('user_id', a.id),
+        sb.from('quiz_resultados').select('curso,modulo,acertos,total').eq('user_id', a.id),
+        sb.from('certificados').select('codigo,curso_titulo').eq('user_id', a.id)
       ]);
-      const n = p.count || 0;
-      const qs = (q.data || []).sort((x, y) => x.modulo - y.modulo);
+      const linhas = cursos.map(({ d }) => {
+        const n = (p.data || []).filter((x) => x.curso === d.slug).length;
+        const qs = (q.data || []).filter((x) => x.curso === d.slug).sort((x, y) => x.modulo - y.modulo);
+        if (!n && !qs.length) return '';
+        return `<li><strong>${esc(d.titulo)}</strong>: ${n}/${d.licoes.length} lições${qs.length ? ' · quizzes ' + qs.map((x) => 'M' + x.modulo + ' ' + x.acertos + '/' + x.total).join(', ') : ''}</li>`;
+      }).join('');
       return `<div class="cartao plano" style="background:#fff">
         <h3>${esc(a.nome || 'Aluno')}</h3>
-        <div class="barra"><span style="width:${Math.round(n / d.licoes.length * 100)}%"></span></div>
-        <p class="pequeno muted" style="margin-top:6px">${n} de ${d.licoes.length} lições · plano ${a.acesso_pro ? 'completo' : 'grátis'}</p>
-        <p style="margin:0">${qs.length ? 'Quizzes: ' + qs.map((x) => 'M' + x.modulo + ' ' + x.acertos + '/' + x.total).join(' · ') : 'Ainda sem quizzes.'}</p>
-        ${c.data ? `<p style="margin-top:8px"><a href="certificado.html?c=${encodeURIComponent(c.data.codigo)}">Ver certificado</a></p>` : ''}
+        <p class="pequeno muted">Plano ${a.acesso_pro ? 'completo' : 'grátis'}</p>
+        ${linhas ? `<ul style="padding-left:20px">${linhas}</ul>` : '<p>Ainda não começou nenhum curso.</p>'}
+        ${(c.data || []).map((x) => `<p style="margin:4px 0"><a href="certificado.html?c=${encodeURIComponent(x.codigo)}">Certificado: ${esc(x.curso_titulo)}</a></p>`).join('')}
       </div>`;
     }));
     $('#lista-alunos').innerHTML = cartoes.join('');

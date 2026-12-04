@@ -1,0 +1,290 @@
+{
+ "slug": "ia-generativa-e-prompts",
+ "titulo": "IA Generativa e Prompts",
+ "horas": 20,
+ "nivel": "Intermediário",
+ "resumo": "Como pedir bem à IA, usar texto, imagem e áudio com responsabilidade, verificar o que ela produz e montar um portfólio honesto.",
+ "para_quem": [
+  "Quem já usa ChatGPT, Gemini ou Copilot e quer resultados melhores",
+  "Estudantes do ensino médio e adultos",
+  "Professores, servidores e profissionais que escrevem no dia a dia"
+ ],
+ "aulas_gratis": [
+  "m1l1",
+  "m1l2"
+ ],
+ "modulos": [
+  {
+   "numero": 1,
+   "titulo": "Fundamentos da IA generativa",
+   "descricao": "O que a IA generativa faz, como ela produz textos e imagens, e por que um texto bonito pode estar errado.",
+   "horas": 3,
+   "licoes": [
+    "m1l1",
+    "m1l2",
+    "m1l3",
+    "m1l4",
+    "m1l5"
+   ],
+   "missao_titulo": "Raio X de uma resposta",
+   "n_questoes": 10
+  },
+  {
+   "numero": 2,
+   "titulo": "Engenharia de prompts",
+   "descricao": "Como escrever pedidos claros: público, objetivo, formato, critérios, exemplos e iteração. E como conferir se a resposta seguiu as regras.",
+   "horas": 4,
+   "licoes": [
+    "m2l1",
+    "m2l2",
+    "m2l3",
+    "m2l4",
+    "m2l5"
+   ],
+   "missao_titulo": "Laboratório de prompts",
+   "n_questoes": 10
+  },
+  {
+   "numero": 3,
+   "titulo": "Texto, ensino e trabalho",
+   "descricao": "Usar IA em atividades escolares, resumos, mensagens, planilhas e traduções sem perder autoria, precisão nem responsabilidade.",
+   "horas": 3,
+   "licoes": [
+    "m3l1",
+    "m3l2",
+    "m3l3",
+    "m3l4",
+    "m3l5"
+   ],
+   "missao_titulo": "Editor educacional responsável",
+   "n_questoes": 10
+  },
+  {
+   "numero": 4,
+   "titulo": "Imagem, áudio e multimodalidade",
+   "descricao": "Cartazes, ilustrações, áudios sintéticos, legendas e vídeos com IA: qualidade, acessibilidade, direitos e honestidade.",
+   "horas": 4,
+   "licoes": [
+    "m4l1",
+    "m4l2",
+    "m4l3",
+    "m4l4",
+    "m4l5"
+   ],
+   "missao_titulo": "Cartaz para todos",
+   "n_questoes": 10
+  },
+  {
+   "numero": 5,
+   "titulo": "Verificação, ética e privacidade",
+   "descricao": "Dados pessoais, vieses, autoria, citações inventadas e ataques por instrução. Como usar IA sem prejudicar ninguém.",
+   "horas": 3,
+   "licoes": [
+    "m5l1",
+    "m5l2",
+    "m5l3",
+    "m5l4",
+    "m5l5"
+   ],
+   "missao_titulo": "Auditoria ética",
+   "n_questoes": 10
+  },
+  {
+   "numero": 6,
+   "titulo": "Projetos e portfólio profissional",
+   "descricao": "Transformar o que você aprendeu em projetos reais, medir resultados de forma honesta e montar um portfólio que gera confiança.",
+   "horas": 3,
+   "licoes": [
+    "m6l1",
+    "m6l2",
+    "m6l3",
+    "m6l4",
+    "m6l5"
+   ],
+   "missao_titulo": "Projeto-piloto para apoiadores",
+   "n_questoes": 10
+  }
+ ],
+ "licoes": [
+  {
+   "id": "m1l1",
+   "modulo": 1,
+   "numero": 1,
+   "titulo": "O que é IA generativa"
+  },
+  {
+   "id": "m1l2",
+   "modulo": 1,
+   "numero": 2,
+   "titulo": "Fluente não é verdadeiro"
+  },
+  {
+   "id": "m1l3",
+   "modulo": 1,
+   "numero": 3,
+   "titulo": "Tokens, contexto e esquecimento"
+  },
+  {
+   "id": "m1l4",
+   "modulo": 1,
+   "numero": 4,
+   "titulo": "A mesma pergunta, respostas diferentes"
+  },
+  {
+   "id": "m1l5",
+   "modulo": 1,
+   "numero": 5,
+   "titulo": "Promessas responsáveis"
+  },
+  {
+   "id": "m2l1",
+   "modulo": 2,
+   "numero": 1,
+   "titulo": "Anatomia de um bom pedido"
+  },
+  {
+   "id": "m2l2",
+   "modulo": 2,
+   "numero": 2,
+   "titulo": "Pedir o formato certo"
+  },
+  {
+   "id": "m2l3",
+   "modulo": 2,
+   "numero": 3,
+   "titulo": "Exemplos ensinam o caminho"
+  },
+  {
+   "id": "m2l4",
+   "modulo": 2,
+   "numero": 4,
+   "titulo": "Iterar: o primeiro rascunho é só o começo"
+  },
+  {
+   "id": "m2l5",
+   "modulo": 2,
+   "numero": 5,
+   "titulo": "Incertezas e regras críticas"
+  },
+  {
+   "id": "m3l1",
+   "modulo": 3,
+   "numero": 1,
+   "titulo": "IA para aprender, não para entregar pronto"
+  },
+  {
+   "id": "m3l2",
+   "modulo": 3,
+   "numero": 2,
+   "titulo": "Professores e materiais adaptados"
+  },
+  {
+   "id": "m3l3",
+   "modulo": 3,
+   "numero": 3,
+   "titulo": "Resumos, atas e mensagens"
+  },
+  {
+   "id": "m3l4",
+   "modulo": 3,
+   "numero": 4,
+   "titulo": "Números e planilhas"
+  },
+  {
+   "id": "m3l5",
+   "modulo": 3,
+   "numero": 5,
+   "titulo": "Traduções e quando chamar uma pessoa"
+  },
+  {
+   "id": "m4l1",
+   "modulo": 4,
+   "numero": 1,
+   "titulo": "Imagens que comunicam"
+  },
+  {
+   "id": "m4l2",
+   "modulo": 4,
+   "numero": 2,
+   "titulo": "Direitos e semelhanças"
+  },
+  {
+   "id": "m4l3",
+   "modulo": 4,
+   "numero": 3,
+   "titulo": "Acessibilidade em imagens e vídeos"
+  },
+  {
+   "id": "m4l4",
+   "modulo": 4,
+   "numero": 4,
+   "titulo": "Vozes sintéticas"
+  },
+  {
+   "id": "m4l5",
+   "modulo": 4,
+   "numero": 5,
+   "titulo": "Hipótese, não diagnóstico"
+  },
+  {
+   "id": "m5l1",
+   "modulo": 5,
+   "numero": 1,
+   "titulo": "Dados pessoais fora do chat"
+  },
+  {
+   "id": "m5l2",
+   "modulo": 5,
+   "numero": 2,
+   "titulo": "Vieses e estereótipos"
+  },
+  {
+   "id": "m5l3",
+   "modulo": 5,
+   "numero": 3,
+   "titulo": "Autoria e integridade"
+  },
+  {
+   "id": "m5l4",
+   "modulo": 5,
+   "numero": 4,
+   "titulo": "Citações inventadas"
+  },
+  {
+   "id": "m5l5",
+   "modulo": 5,
+   "numero": 5,
+   "titulo": "Injeção de instruções"
+  },
+  {
+   "id": "m6l1",
+   "modulo": 6,
+   "numero": 1,
+   "titulo": "Começar pequeno e bem recortado"
+  },
+  {
+   "id": "m6l2",
+   "modulo": 6,
+   "numero": 2,
+   "titulo": "Medir de verdade"
+  },
+  {
+   "id": "m6l3",
+   "modulo": 6,
+   "numero": 3,
+   "titulo": "Carga horária e qualidade do curso"
+  },
+  {
+   "id": "m6l4",
+   "modulo": 6,
+   "numero": 4,
+   "titulo": "Portfólio que gera confiança"
+  },
+  {
+   "id": "m6l5",
+   "modulo": 6,
+   "numero": 5,
+   "titulo": "Depois do piloto"
+  }
+ ]
+}
