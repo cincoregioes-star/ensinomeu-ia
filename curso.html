@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curso · EnsinoMeu IA</title>
+<meta name="theme-color" content="#EC7000">
+<link rel="icon" href="assets/marca/favicon_32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<main id="conteudo">
+<section class="secao">
+  <div class="container hero-curso">
+    <div>
+      <p class="pequeno muted"><a href="index.html">Início</a> › <a href="index.html#trilhas">Cursos</a> › <span id="migalha"></span></p>
+      <div class="linha-flex"><span class="etiqueta laranja">Aulas 1 e 2 grátis</span><span class="etiqueta" id="nivel"></span></div>
+      <h1 id="titulo" style="margin-top:14px">Carregando…</h1>
+      <p style="font-size:19px;color:var(--texto2)" id="resumo"></p>
+      <div class="numeros" id="numeros"></div>
+      <div style="max-width:420px;margin-bottom:18px">
+        <div class="linha-flex" style="justify-content:space-between"><span class="pequeno" style="font-weight:800" id="pct-texto">0% concluído</span></div>
+        <div class="barra" style="margin-top:6px"><span id="pct-barra" style="width:0%"></span></div>
+      </div>
+      <div class="linha-flex">
+        <a class="btn btn-prim btn-gde" id="btn-comecar" href="#">Começar curso</a>
+        <a class="btn btn-sec btn-gde" href="#conteudo-curso">Ver conteúdo</a>
+      </div>
+
+      <h2 style="margin-top:48px">Sobre este curso</h2>
+      <h3>O que esperar</h3>
+      <p>Lições curtas com um exemplo do dia a dia, um esquema visual, uma tarefa para você fazer e um lembrete importante. No fim de cada módulo, uma missão prática e um quiz de 10 questões com resposta comentada.</p>
+      <h3>Para quem é</h3>
+      <ul class="lista-check"><li>Estudantes do 5º ano ao ensino médio</li><li>Adultos que estão começando com IA</li><li>Quem quer usar IA com segurança, sem cair em golpes nem em informação falsa</li></ul>
+      <h3>Pré-requisitos</h3>
+      <p>Saber ler e usar o celular ou o computador. Não precisa pagar nenhuma ferramenta de IA.</p>
+
+      <h2 style="margin-top:40px">O que você vai aprender</h2>
+      <ul class="lista-check">
+        <li>Explicar o que é IA e o que não é</li>
+        <li>Reconhecer limites e riscos de respostas automáticas</li>
+        <li>Escrever pedidos (prompts) claros, com contexto e formato</li>
+        <li>Conferir fatos, fontes, privacidade e direitos autorais</li>
+        <li>Planejar um pequeno projeto com IA e revisão humana</li>
+      </ul>
+
+      <h2 style="margin-top:40px" id="conteudo-curso">Conteúdo</h2>
+      <div id="modulos"></div>
+
+      <h2 style="margin-top:40px">Certificado</h2>
+      <div class="cartao plano" style="background:#fff">
+        <p style="margin:0">Conclua as <strong id="cert-licoes">30</strong> lições e tire pelo menos <strong>7 de 10</strong> em cada quiz de módulo. O certificado sai com o seu nome, a carga horária e um <strong>código de validação</strong> que qualquer pessoa pode conferir no site. Faz parte do plano pago.</p>
+      </div>
+
+      <h2 style="margin-top:40px">Perguntas frequentes</h2>
+      <details class="modulo"><summary>Preciso de experiência?</summary><p style="padding:0 18px 16px;margin:0">Não. O curso começa do zero.</p></details>
+      <details class="modulo"><summary>É seguro para menores de 18 anos?</summary><p style="padding:0 18px 16px;margin:0">Sim. O cadastro de menores exige autorização do responsável, e o curso orienta a não colocar dados pessoais em ferramentas de IA.</p></details>
+      <details class="modulo"><summary>Quanto tempo tenho para terminar?</summary><p style="padding:0 18px 16px;margin:0">Enquanto o plano estiver ativo. São cerca de 20 horas de estudo, no seu ritmo.</p></details>
+    </div>
+
+    <aside class="lateral">
+      <div class="cartao" id="card-lateral">
+        <p class="titulo" style="font-size:22px;font-weight:800;margin:0 0 6px">2 aulas grátis</p>
+        <p class="muted" style="margin:0 0 14px">Experimente antes de assinar. Crie a conta para salvar seu progresso.</p>
+        <a class="btn btn-prim" style="width:100%" id="btn-lateral" href="#">Começar agora</a>
+        <p class="pequeno muted" style="margin:12px 0 0" id="lateral-preco"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded', async () => {
+  const { esc, $, param, usuario, perfil, curso, progresso, C } = App;
+  const slug = param('c') || 'ia-do-zero';
+  let d;
+  try { d = await curso(slug); } catch (e) { $('#titulo').textContent = 'Curso não encontrado'; return; }
+  document.title = d.titulo + ' · EnsinoMeu IA';
+  $('#migalha').textContent = d.titulo;
+  $('#titulo').textContent = d.titulo;
+  $('#nivel').textContent = d.nivel;
+  $('#resumo').textContent = 'Entenda o que é inteligência artificial, como ela aprende, como pedir bem, como se proteger e como criar um projeto útil, com linguagem simples e exemplos reais.';
+  const nQ = d.modulos.reduce((s, m) => s + m.questoes.length, 0);
+  $('#numeros').innerHTML = [d.modulos.length + ' módulos', d.licoes.length + ' lições', nQ + ' questões', d.modulos.length + ' missões', d.horas + ' horas', 'Certificado'].map((t) => '<span>' + esc(t) + '</span>').join('<span aria-hidden="true">·</span>');
+  $('#cert-licoes').textContent = d.licoes.length;
+  $('#lateral-preco').textContent = 'Curso completo: ' + C.precos.estudanteMensal + ' ou ' + C.precos.estudanteAnual + '.';
+
+  const u = await usuario();
+  const pf = u ? await perfil() : null;
+  const pro = !!(pf && pf.acesso_pro);
+  const prog = await progresso(slug);
+  const total = d.licoes.length + d.modulos.length;
+  const feitos = prog.licoes.size + Object.values(prog.quizzes).filter((q) => q.acertos / q.total >= 0.7).length;
+  const pct = Math.round(feitos / total * 100);
+  $('#pct-texto').textContent = pct + '% concluído';
+  $('#pct-barra').style.width = pct + '%';
+
+  const gratis = new Set(d.aulas_gratis);
+  const liberada = (id) => gratis.has(id) || pro;
+  const proxima = d.licoes.find((l) => !prog.licoes.has(l.id)) || d.licoes[0];
+  const linkLicao = (id) => 'aula.html?c=' + encodeURIComponent(slug) + '&l=' + encodeURIComponent(id);
+  const destinoInicio = liberada(proxima.id) ? linkLicao(proxima.id) : (u ? 'painel.html#plano' : linkLicao(d.licoes[0].id));
+  $('#btn-comecar').href = destinoInicio;
+  $('#btn-comecar').textContent = prog.licoes.size ? 'Continuar de onde parei' : 'Começar curso';
+  $('#btn-lateral').href = linkLicao(d.licoes[0].id);
+  if (pro) {
+    $('#card-lateral').innerHTML = '<p class="titulo" style="font-size:22px;font-weight:800;margin:0 0 6px">Acesso completo ativo</p><p class="muted">Você pode estudar todas as lições.</p><a class="btn btn-prim" style="width:100%" href="' + destinoInicio + '">Continuar</a>';
+  } else if (u) {
+    $('#card-lateral').querySelector('p.muted').textContent = 'Você está no plano grátis. Libere o curso completo e o certificado.';
+    $('#btn-lateral').textContent = 'Liberar curso completo'; $('#btn-lateral').href = 'painel.html#plano';
+  }
+
+  $('#modulos').innerHTML = d.modulos.map((m) => {
+    const itens = m.licoes.map((id, i) => {
+      const l = d.licoes.find((x) => x.id === id);
+      const tag = prog.licoes.has(id) ? '<span class="feito">✓ feita</span>' : (gratis.has(id) ? '<span class="etiqueta verde">GRÁTIS</span>' : (pro ? '' : '<span class="etiqueta cinza">Plano pago</span>'));
+      return `<div class="licao-item"><a href="${linkLicao(id)}">${m.numero}.${i + 1} ${esc(l.titulo)}</a>${tag}</div>`;
+    }).join('');
+    const q = prog.quizzes[m.numero];
+    const qtag = q ? `<span class="${q.acertos / q.total >= 0.7 ? 'feito' : 'muted'}">${q.acertos}/${q.total}</span>` : '';
+    return `<details class="modulo" ${m.numero === 1 ? 'open' : ''}>
+      <summary><span>Módulo ${m.numero} · ${esc(m.titulo)}</span><span class="pequeno muted">${m.horas || ''} h · ${m.licoes.length} lições</span></summary>
+      <p class="muted" style="padding:0 18px;margin:0 0 10px">${esc(m.descricao)}</p>
+      ${itens}
+      <div class="licao-item"><a href="aula.html?c=${encodeURIComponent(slug)}&amp;missao=${m.numero}">Missão: ${esc(m.missao ? m.missao.titulo : '')}</a></div>
+      <div class="licao-item"><a href="aula.html?c=${encodeURIComponent(slug)}&amp;quiz=${m.numero}">Quiz do módulo (${m.questoes.length} questões)</a>${qtag}</div>
+    </details>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

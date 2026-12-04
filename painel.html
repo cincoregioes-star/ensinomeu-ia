@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu painel · EnsinoMeu IA</title>
+<meta name="theme-color" content="#EC7000">
+<link rel="icon" href="assets/marca/favicon_32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<main id="conteudo" class="secao">
+  <div class="container">
+    <form class="cartao oculto" id="form-senha" style="max-width:520px;margin-bottom:24px">
+      <h2 style="font-size:24px">Criar nova senha</h2>
+      <div class="campo"><label for="nova-senha">Nova senha (mínimo 6 caracteres)</label><input id="nova-senha" type="password" minlength="6" required autocomplete="new-password"></div>
+      <button class="btn btn-prim" type="submit">Salvar nova senha</button>
+      <div id="senha-aviso" class="oculto" role="status"></div>
+    </form>
+
+    <h1 id="ola">Meu painel</h1>
+    <p class="muted" id="sub"></p>
+
+    <div class="grade" style="align-items:start">
+      <section class="cartao" aria-labelledby="t-curso">
+        <h2 id="t-curso" style="font-size:24px">Meu curso</h2>
+        <div id="meu-curso"><p class="muted">Carregando…</p></div>
+      </section>
+
+      <section class="cartao" aria-labelledby="t-cert">
+        <h2 id="t-cert" style="font-size:24px">Certificado</h2>
+        <div id="cert"><p class="muted">Carregando…</p></div>
+        <div id="cert-aviso" class="oculto" role="status"></div>
+      </section>
+
+      <section class="cartao" id="plano" aria-labelledby="t-plano">
+        <h2 id="t-plano" style="font-size:24px">Meu plano</h2>
+        <div id="plano-box"></div>
+      </section>
+
+      <form class="cartao" id="form-dados" aria-labelledby="t-dados">
+        <h2 id="t-dados" style="font-size:24px">Meus dados</h2>
+        <div class="campo"><label for="d-nome">Nome completo (sai no certificado)</label><input id="d-nome" type="text" minlength="3" maxlength="120" required></div>
+        <p class="pequeno muted" id="d-email"></p>
+        <button class="btn btn-sec" type="submit">Salvar</button>
+        <div id="d-aviso" class="oculto" role="status"></div>
+      </form>
+    </div>
+
+    <section id="acompanho" class="oculto" style="margin-top:32px" aria-labelledby="t-acomp">
+      <h2 id="t-acomp">Alunos que eu acompanho</h2>
+      <div class="grade" id="lista-alunos"></div>
+    </section>
+  </div>
+</main>
+<footer id="rodape"></footer>
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded', async () => {
+  const { sb, C, esc, $, param, usuario, perfil, curso, progresso, whatsappLink, aviso, traduzErro } = App;
+
+  sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') $('#form-senha').classList.remove('oculto'); });
+  const u = await usuario();
+  if (!u) { location.href = 'entrar.html?volta=painel.html'; return; }
+  if (param('nova_senha')) $('#form-senha').classList.remove('oculto');
+  $('#form-senha').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const { error } = await sb.auth.updateUser({ password: $('#nova-senha').value });
+    if (error) return aviso($('#senha-aviso'), traduzErro(error), 'erro');
+    aviso($('#senha-aviso'), 'Senha alterada com sucesso.', 'ok');
+  });
+
+  let pf = await perfil();
+  const tipo = (u.user_metadata && u.user_metadata.tipo) || 'aluno';
+  const nome = (pf && pf.nome) || '';
+  $('#ola').textContent = nome ? 'Olá, ' + nome.split(' ')[0] + '!' : 'Meu painel';
+  $('#sub').textContent = tipo === 'responsavel' ? 'Conta de responsável. Você também pode estudar, se quiser.' : 'Bons estudos!';
+  $('#d-nome').value = nome;
+  $('#d-email').textContent = 'E-mail: ' + u.email;
+
+  $('#form-dados').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const { error } = await sb.from('perfis').update({ nome: $('#d-nome').value.trim() }).eq('id', u.id);
+    if (error) return aviso($('#d-aviso'), 'Não foi possível salvar.', 'erro');
+    pf = await perfil();
+    aviso($('#d-aviso'), 'Dados salvos.', 'ok');
+  });
+
+  // Curso
+  const slug = 'ia-do-zero';
+  const d = await curso(slug);
+  const prog = await progresso(slug);
+  const quizOk = d.modulos.filter((m) => prog.quizzes[m.numero] && prog.quizzes[m.numero].acertos / prog.quizzes[m.numero].total >= 0.7).length;
+  const pct = Math.round((prog.licoes.size + quizOk) / (d.licoes.length + d.modulos.length) * 100);
+  const prox = d.licoes.find((l) => !prog.licoes.has(l.id));
+  $('#meu-curso').innerHTML = `
+    <p style="margin:0;font-weight:800">${esc(d.titulo)}</p>
+    <div class="barra" style="margin:10px 0 6px"><span style="width:${pct}%"></span></div>
+    <p class="pequeno muted">${pct}% · ${prog.licoes.size} de ${d.licoes.length} lições · ${quizOk} de ${d.modulos.length} quizzes aprovados</p>
+    <ul style="padding-left:20px;margin:0 0 14px">${d.modulos.map((m) => {
+      const q = prog.quizzes[m.numero];
+      const feitas = m.licoes.filter((id) => prog.licoes.has(id)).length;
+      return `<li>Módulo ${m.numero}: ${feitas}/${m.licoes.length} lições${q ? ' · quiz ' + q.acertos + '/' + q.total : ''}</li>`;
+    }).join('')}</ul>
+    <a class="btn btn-prim" href="${prox ? 'aula.html?c=' + slug + '&l=' + prox.id : 'curso.html?c=' + slug}">${prog.licoes.size ? 'Continuar' : 'Começar'}</a>`;
+
+  // Plano
+  const pro = !!(pf && pf.acesso_pro);
+  if (pro) {
+    $('#plano-box').innerHTML = '<span class="etiqueta verde">ACESSO COMPLETO ATIVO</span><p style="margin-top:10px">Todas as lições, missões, quizzes e o certificado estão liberados.</p>';
+  } else {
+    const msg = 'Olá! Quero liberar o curso completo da EnsinoMeu IA. Meu e-mail de cadastro é ' + u.email;
+    const wa = whatsappLink(msg);
+    $('#plano-box').innerHTML = `
+      <span class="etiqueta cinza">PLANO GRÁTIS</span>
+      <p style="margin-top:10px">Libere o curso completo, as missões, os quizzes e o certificado: <strong>${esc(C.precos.estudanteMensal)}</strong> ou <strong>${esc(C.precos.estudanteAnual)}</strong>.</p>
+      <div class="linha-flex">
+        ${C.linkPagamento ? `<a class="btn btn-prim" href="${esc(C.linkPagamento)}" target="_blank" rel="noopener">Pagar agora</a>` : ''}
+        ${wa ? `<a class="btn ${C.linkPagamento ? 'btn-sec' : 'btn-prim'}" href="${wa}" target="_blank" rel="noopener">Pagar por Pix pelo WhatsApp</a>` : ''}
+        ${!C.linkPagamento && !wa ? `<a class="btn btn-prim" href="mailto:${esc(C.email)}?subject=${encodeURIComponent('Liberar curso completo')}&body=${encodeURIComponent(msg)}">Pedir liberação por e-mail</a>` : ''}
+      </div>
+      <p class="pequeno muted" style="margin-top:10px">Depois do pagamento, liberamos seu acesso em até 24 horas. Informe o e-mail do cadastro: ${esc(u.email)}</p>`;
+  }
+
+  // Certificado
+  async function mostrarCert() {
+    const { data: cert } = await sb.from('certificados').select('*').eq('user_id', u.id).eq('curso', slug).maybeSingle();
+    if (cert) {
+      $('#cert').innerHTML = `<span class="etiqueta verde">EMITIDO</span>
+        <p style="margin-top:10px">${esc(cert.curso_titulo)} · ${cert.horas} horas</p>
+        <p>Código: <strong>${esc(cert.codigo)}</strong></p>
+        <a class="btn btn-prim" href="certificado.html?c=${encodeURIComponent(cert.codigo)}">Ver e imprimir</a>`;
+      return;
+    }
+    const pronto = prog.licoes.size >= d.licoes.length && quizOk >= d.modulos.length;
+    $('#cert').innerHTML = `<p>${pronto ? 'Você concluiu tudo! Emita seu certificado.' : 'Conclua as ' + d.licoes.length + ' lições e os ' + d.modulos.length + ' quizzes (nota mínima 7) para emitir.'}</p>
+      <button class="btn ${pronto ? 'btn-prim' : 'btn-sec'}" type="button" id="emitir" ${pronto ? '' : 'disabled'}>Emitir certificado</button>`;
+    const b = $('#emitir');
+    if (b) b.addEventListener('click', async () => {
+      b.disabled = true;
+      const { error } = await sb.rpc('emitir_certificado', { p_curso: slug });
+      if (error) { b.disabled = false; return aviso($('#cert-aviso'), traduzErro(error), 'erro'); }
+      mostrarCert();
+    });
+  }
+  mostrarCert();
+
+  // Responsável: alunos vinculados a este e-mail
+  const { data: alunos } = await sb.from('perfis').select('id,nome,data_nascimento,acesso_pro').neq('id', u.id).ilike('email_responsavel', u.email);
+  if (alunos && alunos.length) {
+    $('#acompanho').classList.remove('oculto');
+    const cartoes = await Promise.all(alunos.map(async (a) => {
+      const [p, q, c] = await Promise.all([
+        sb.from('progresso').select('licao', { count: 'exact', head: true }).eq('user_id', a.id).eq('curso', slug),
+        sb.from('quiz_resultados').select('modulo,acertos,total').eq('user_id', a.id).eq('curso', slug),
+        sb.from('certificados').select('codigo').eq('user_id', a.id).eq('curso', slug).maybeSingle()
+      ]);
+      const n = p.count || 0;
+      const qs = (q.data || []).sort((x, y) => x.modulo - y.modulo);
+      return `<div class="cartao plano" style="background:#fff">
+        <h3>${esc(a.nome || 'Aluno')}</h3>
+        <div class="barra"><span style="width:${Math.round(n / d.licoes.length * 100)}%"></span></div>
+        <p class="pequeno muted" style="margin-top:6px">${n} de ${d.licoes.length} lições · plano ${a.acesso_pro ? 'completo' : 'grátis'}</p>
+        <p style="margin:0">${qs.length ? 'Quizzes: ' + qs.map((x) => 'M' + x.modulo + ' ' + x.acertos + '/' + x.total).join(' · ') : 'Ainda sem quizzes.'}</p>
+        ${c.data ? `<p style="margin-top:8px"><a href="certificado.html?c=${encodeURIComponent(c.data.codigo)}">Ver certificado</a></p>` : ''}
+      </div>`;
+    }));
+    $('#lista-alunos').innerHTML = cartoes.join('');
+  }
+});
+</script>
+</body>
+</html>

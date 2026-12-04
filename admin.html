@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração · EnsinoMeu IA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EC7000">
+<link rel="icon" href="assets/marca/favicon_32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<main id="conteudo" class="secao">
+  <div class="container">
+    <h1>Administração</h1>
+    <div id="sem-acesso" class="oculto aviso erro">Esta área é só para administradores. <a href="entrar.html?volta=admin.html">Entrar</a></div>
+    <div id="painel-admin" class="oculto">
+      <div class="abas" role="tablist" aria-label="Seções da administração">
+        <button type="button" role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
+        <button type="button" role="tab" data-aba="alunos" aria-selected="false">Alunos</button>
+        <button type="button" role="tab" data-aba="inscricoes" aria-selected="false">Inscrições</button>
+        <button type="button" role="tab" data-aba="turmas" aria-selected="false">Turmas</button>
+        <button type="button" role="tab" data-aba="escolas" aria-selected="false">Escolas</button>
+        <button type="button" role="tab" data-aba="certificados" aria-selected="false">Certificados</button>
+        <button type="button" role="tab" data-aba="marca" aria-selected="false">Marca e logos</button>
+      </div>
+
+      <section data-painel="geral">
+        <div class="grade" id="kpis"></div>
+        <div class="aviso" style="margin-top:20px"><strong>Como liberar um aluno pagante:</strong> depois de confirmar o pagamento (Hotmart ou Pix), vá em <em>Alunos</em>, encontre o e-mail e clique em <em>Liberar acesso</em>.</div>
+      </section>
+
+      <section data-painel="alunos" class="oculto">
+        <div class="linha-flex" style="justify-content:space-between;margin-bottom:12px"><input type="text" id="busca-aluno" placeholder="Buscar por nome ou e-mail" style="max-width:360px"><button class="btn btn-sec" type="button" id="csv-alunos">Baixar planilha (CSV)</button></div>
+        <div class="tabela-box"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Idade</th><th>Responsável</th><th>Lições</th><th>Plano</th><th>Ação</th></tr></thead><tbody id="t-alunos"></tbody></table></div>
+      </section>
+
+      <section data-painel="inscricoes" class="oculto">
+        <div class="linha-flex" style="justify-content:flex-end;margin-bottom:12px"><button class="btn btn-sec" type="button" id="csv-insc">Baixar planilha (CSV)</button></div>
+        <div class="tabela-box"><table><thead><tr><th>Data</th><th>Nome</th><th>WhatsApp</th><th>Turma</th><th>Observação</th><th>Situação</th></tr></thead><tbody id="t-insc"></tbody></table></div>
+      </section>
+
+      <section data-painel="turmas" class="oculto">
+        <form class="cartao plano" id="form-turma" style="background:#fff;margin-bottom:18px">
+          <h2 style="font-size:22px" id="turma-titulo-form">Nova turma</h2>
+          <input type="hidden" id="tu-id">
+          <div class="grade" style="gap:12px">
+            <div class="campo"><label for="tu-titulo">Título</label><input id="tu-titulo" type="text" required placeholder="Turma 3 · IA no Dia a Dia"></div>
+            <div class="campo"><label for="tu-datas">Datas</label><input id="tu-datas" type="text" required placeholder="10, 17, 24 e 31 de abril (sábados)"></div>
+            <div class="campo"><label for="tu-horario">Horário</label><input id="tu-horario" type="text" required placeholder="9h às 11h"></div>
+            <div class="campo"><label for="tu-local">Local</label><input id="tu-local" type="text" required></div>
+            <div class="campo"><label for="tu-vagas">Vagas</label><input id="tu-vagas" type="number" min="1" max="60" value="10" required></div>
+            <div class="campo"><label for="tu-preco">Preço</label><input id="tu-preco" type="text" placeholder="R$ 97"></div>
+          </div>
+          <label class="check campo"><input type="checkbox" id="tu-ativa" checked> Mostrar no site</label>
+          <div class="linha-flex"><button class="btn btn-prim" type="submit">Salvar turma</button><button class="btn btn-sec" type="button" id="tu-limpar">Limpar</button></div>
+          <div id="tu-aviso" class="oculto" role="status"></div>
+        </form>
+        <div class="tabela-box"><table><thead><tr><th>Turma</th><th>Datas e horário</th><th>Local</th><th>Vagas</th><th>Inscritos</th><th>No site</th><th></th></tr></thead><tbody id="t-turmas"></tbody></table></div>
+      </section>
+
+      <section data-painel="escolas" class="oculto">
+        <div class="tabela-box"><table><thead><tr><th>Data</th><th>Nome</th><th>Escola</th><th>WhatsApp</th><th>E-mail</th><th>Mensagem</th></tr></thead><tbody id="t-escolas"></tbody></table></div>
+      </section>
+
+      <section data-painel="certificados" class="oculto">
+        <div class="tabela-box"><table><thead><tr><th>Código</th><th>Nome</th><th>Curso</th><th>Horas</th><th>Emitido em</th></tr></thead><tbody id="t-cert"></tbody></table></div>
+      </section>
+
+      <section data-painel="marca" class="oculto">
+        <p class="muted">Arquivos oficiais da logo, aprovados em 04/12/2026. Clique para baixar.</p>
+        <div class="grade" id="logos"></div>
+        <h2 style="font-size:24px;margin-top:32px">Cores</h2>
+        <div class="grade" id="cores" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="rodape"></footer>
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded', async () => {
+  const { sb, esc, $, eAdmin, aviso } = App;
+  if (!(await eAdmin())) { $('#sem-acesso').classList.remove('oculto'); return; }
+  $('#painel-admin').classList.remove('oculto');
+
+  const fmt = (d) => d ? new Date(d).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+  const idade = (s) => { if (!s) return ''; const n = new Date(s + 'T12:00:00'), h = new Date(); let a = h.getFullYear() - n.getFullYear(); if (h < new Date(h.getFullYear(), n.getMonth(), n.getDate())) a--; return a; };
+  function csv(nome, linhas) {
+    const txt = linhas.map((l) => l.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/csv;charset=utf-8' }));
+    a.download = nome; a.click();
+  }
+
+  document.querySelectorAll('[data-aba]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-aba]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('[data-painel]').forEach((p) => p.classList.toggle('oculto', p.dataset.painel !== b.dataset.aba));
+  }));
+
+  let alunos = [], insc = [], turmas = [], progCont = {};
+  async function carregar() {
+    const [a, p, i, t, e, c] = await Promise.all([
+      sb.from('perfis').select('*').order('criado_em', { ascending: false }),
+      sb.from('progresso').select('user_id'),
+      sb.from('inscricoes').select('*').order('criado_em', { ascending: false }),
+      sb.from('turmas').select('*').order('id'),
+      sb.from('contatos').select('*').order('criado_em', { ascending: false }),
+      sb.from('certificados').select('*').order('emitido_em', { ascending: false })
+    ]);
+    alunos = a.data || []; insc = i.data || []; turmas = t.data || [];
+    progCont = {}; (p.data || []).forEach((r) => { progCont[r.user_id] = (progCont[r.user_id] || 0) + 1; });
+
+    const pagantes = alunos.filter((x) => x.acesso_pro).length;
+    $('#kpis').innerHTML = [
+      ['Cadastros', alunos.length], ['Com acesso pago', pagantes], ['Inscrições em turmas', insc.length],
+      ['Inscrições novas', insc.filter((x) => x.status === 'nova').length], ['Contatos de escolas', (e.data || []).length], ['Certificados emitidos', (c.data || []).length]
+    ].map(([k, v]) => `<div class="cartao plano" style="background:#fff"><p class="muted" style="margin:0">${k}</p><p class="kpi" style="margin:0">${v}</p></div>`).join('');
+
+    renderAlunos();
+    const nomeTurma = (id) => (turmas.find((x) => x.id === id) || {}).titulo || 'Sem turma (avisar)';
+    $('#t-insc').innerHTML = insc.map((x) => `<tr><td>${fmt(x.criado_em)}</td><td>${esc(x.nome)}</td><td>${esc(x.whatsapp)}</td><td>${esc(nomeTurma(x.turma_id))}</td><td>${esc(x.observacao)}</td>
+      <td><select data-insc="${x.id}" aria-label="Situação da inscrição de ${esc(x.nome)}">${['nova', 'confirmada', 'paga', 'cancelada'].map((s) => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6">Nenhuma inscrição ainda.</td></tr>';
+    document.querySelectorAll('[data-insc]').forEach((s) => s.addEventListener('change', async () => {
+      await sb.from('inscricoes').update({ status: s.value }).eq('id', Number(s.dataset.insc));
+    }));
+
+    $('#t-turmas').innerHTML = turmas.map((x) => `<tr><td>${esc(x.titulo)}</td><td>${esc(x.datas)}<br>${esc(x.horario)}</td><td>${esc(x.local)}</td><td>${x.vagas}</td>
+      <td>${insc.filter((y) => y.turma_id === x.id && y.status !== 'cancelada').length}</td><td>${x.ativa ? 'Sim' : 'Não'}</td>
+      <td><button class="btn btn-sec" type="button" data-editar="${x.id}">Editar</button></td></tr>`).join('');
+    document.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => {
+      const x = turmas.find((y) => y.id === Number(b.dataset.editar));
+      $('#tu-id').value = x.id; $('#tu-titulo').value = x.titulo; $('#tu-datas').value = x.datas; $('#tu-horario').value = x.horario;
+      $('#tu-local').value = x.local; $('#tu-vagas').value = x.vagas; $('#tu-preco').value = x.preco || ''; $('#tu-ativa').checked = x.ativa;
+      $('#turma-titulo-form').textContent = 'Editar turma'; $('#tu-titulo').focus();
+    }));
+
+    $('#t-escolas').innerHTML = (e.data || []).map((x) => `<tr><td>${fmt(x.criado_em)}</td><td>${esc(x.nome)}</td><td>${esc(x.escola)}</td><td>${esc(x.whatsapp)}</td><td>${esc(x.email)}</td><td>${esc(x.mensagem)}</td></tr>`).join('') || '<tr><td colspan="6">Nenhum contato ainda.</td></tr>';
+    $('#t-cert').innerHTML = (c.data || []).map((x) => `<tr><td><a href="certificado.html?c=${encodeURIComponent(x.codigo)}">${esc(x.codigo)}</a></td><td>${esc(x.nome)}</td><td>${esc(x.curso_titulo)}</td><td>${x.horas}</td><td>${fmt(x.emitido_em)}</td></tr>`).join('') || '<tr><td colspan="5">Nenhum certificado ainda.</td></tr>';
+  }
+
+  function renderAlunos() {
+    const q = $('#busca-aluno').value.trim().toLowerCase();
+    const lista = alunos.filter((x) => !q || (x.nome || '').toLowerCase().includes(q) || (x.email || '').toLowerCase().includes(q));
+    $('#t-alunos').innerHTML = lista.map((x) => `<tr><td>${esc(x.nome)}</td><td>${esc(x.email)}</td><td>${idade(x.data_nascimento)}</td>
+      <td>${x.email_responsavel ? esc(x.nome_responsavel) + '<br><span class="pequeno muted">' + esc(x.email_responsavel) + (x.consentimento_responsavel ? ' · autorizou' : ' · sem autorização') + '</span>' : ''}</td>
+      <td>${progCont[x.id] || 0}</td><td>${x.acesso_pro ? '<span class="etiqueta verde">Pago</span>' : '<span class="etiqueta cinza">Grátis</span>'}</td>
+      <td><button class="btn ${x.acesso_pro ? 'btn-sec' : 'btn-prim'}" type="button" data-pro="${x.id}" data-valor="${!x.acesso_pro}">${x.acesso_pro ? 'Retirar acesso' : 'Liberar acesso'}</button></td></tr>`).join('') || '<tr><td colspan="7">Nenhum cadastro encontrado.</td></tr>';
+    document.querySelectorAll('[data-pro]').forEach((b) => b.addEventListener('click', async () => {
+      const liberar = b.dataset.valor === 'true';
+      if (!liberar && !confirm('Retirar o acesso pago deste aluno?')) return;
+      b.disabled = true;
+      const { error } = await sb.rpc('admin_definir_pro', { p_user: b.dataset.pro, p_pro: liberar });
+      if (error) { b.disabled = false; return alert('Erro: ' + error.message); }
+      await carregar();
+    }));
+  }
+  $('#busca-aluno').addEventListener('input', renderAlunos);
+  $('#csv-alunos').addEventListener('click', () => csv('alunos-ensinomeu-ia.csv', [['Nome', 'E-mail', 'Nascimento', 'Responsável', 'E-mail responsável', 'Autorizou', 'Lições', 'Plano', 'Cadastro'],
+    ...alunos.map((x) => [x.nome, x.email, x.data_nascimento, x.nome_responsavel, x.email_responsavel, x.consentimento_responsavel ? 'sim' : 'não', progCont[x.id] || 0, x.acesso_pro ? 'pago' : 'grátis', fmt(x.criado_em)])]));
+  $('#csv-insc').addEventListener('click', () => csv('inscricoes-turmas.csv', [['Data', 'Nome', 'WhatsApp', 'Turma', 'Observação', 'Situação'],
+    ...insc.map((x) => [fmt(x.criado_em), x.nome, x.whatsapp, (turmas.find((t) => t.id === x.turma_id) || {}).titulo || '', x.observacao, x.status])]));
+
+  $('#form-turma').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const dados = { titulo: $('#tu-titulo').value.trim(), datas: $('#tu-datas').value.trim(), horario: $('#tu-horario').value.trim(), local: $('#tu-local').value.trim(),
+      vagas: Number($('#tu-vagas').value), preco: $('#tu-preco').value.trim() || null, ativa: $('#tu-ativa').checked };
+    const id = $('#tu-id').value;
+    const r = id ? await sb.from('turmas').update(dados).eq('id', Number(id)) : await sb.from('turmas').insert(dados);
+    if (r.error) return aviso($('#tu-aviso'), 'Erro ao salvar: ' + r.error.message, 'erro');
+    aviso($('#tu-aviso'), 'Turma salva.', 'ok');
+    ev.target.reset(); $('#tu-id').value = ''; $('#turma-titulo-form').textContent = 'Nova turma';
+    carregar();
+  });
+  $('#tu-limpar').addEventListener('click', () => { $('#form-turma').reset(); $('#tu-id').value = ''; $('#turma-titulo-form').textContent = 'Nova turma'; });
+
+  // Marca e logos
+  const versoes = [['logo_completa', 'Completa', 'Site, folhetos, cartazes'], ['logo_completa_slogan', 'Com slogan', 'Certificado, banner, apostila'], ['logo_simbolo', 'Símbolo', 'Perfil nas redes, carimbo'],
+    ['logo_simplificada', 'Simplificada', 'Ícone do app e do site'], ['logo_monocromatica', 'Uma cor', 'Impressão e xerox'], ['logo_negativa', 'Negativa', 'Sobre fundo marrom']];
+  $('#logos').innerHTML = versoes.map(([f, n, uso]) => `<div class="cartao plano" style="background:${f === 'logo_negativa' ? 'var(--marrom)' : '#fff'};color:${f === 'logo_negativa' ? 'var(--creme)' : 'inherit'}">
+      <img src="assets/marca/${f}.svg" alt="Logo EnsinoMeu IA, versão ${n}" style="height:150px;display:block;margin:0 auto 10px">
+      <p style="margin:0;font-weight:800">${n}</p><p class="pequeno" style="margin:0 0 10px;opacity:.8">${uso}</p>
+      <p class="pequeno" style="margin:0"><a style="color:inherit" href="assets/marca/${f}.svg" download>SVG</a> · <a style="color:inherit" href="assets/marca/${f}_1200.png" download>PNG 1200</a> · <a style="color:inherit" href="assets/marca/${f}_512.png" download>PNG 512</a> · <a style="color:inherit" href="assets/marca/${f}_192.png" download>PNG 192</a></p>
+    </div>`).join('') + `<div class="cartao plano" style="background:#fff"><img src="assets/marca/favicon_32.png" alt="Favicon" style="width:64px;height:64px;image-rendering:pixelated;display:block;margin:0 auto 10px"><p style="margin:0;font-weight:800">Favicon</p><p class="pequeno"><a href="assets/marca/favicon_32.png" download>PNG 32</a></p></div>`;
+  $('#cores').innerHTML = [['#EC7000', 'Laranja principal'], ['#A84F00', 'Laranja escuro'], ['#C9A27E', 'Marrom-claro'], ['#EFE0CF', 'Areia'], ['#F7EFE6', 'Creme'], ['#3A2617', 'Marrom profundo']]
+    .map(([h, n]) => `<div><div style="height:70px;border-radius:12px;background:${h};border:1px solid var(--linha)"></div><p style="margin:6px 0 0;font-weight:800">${n}</p><p class="pequeno muted" style="margin:0">${h}</p></div>`).join('');
+
+  carregar();
+});
+</script>
+</body>
+</html>

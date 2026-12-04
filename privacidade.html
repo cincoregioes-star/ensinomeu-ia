@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacidade e LGPD · EnsinoMeu IA</title>
+<meta name="theme-color" content="#EC7000">
+<link rel="icon" href="assets/marca/favicon_32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<main id="conteudo" class="secao">
+  <div class="container estreito">
+    <h1>Privacidade e proteção de dados</h1>
+    <p class="muted">Última atualização: dezembro de 2026</p>
+    <p>A EnsinoMeu IA, projeto do Instituto EnsinoMeu, em Beberibe (CE), trata dados pessoais conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+    <h2 style="font-size:24px">Quais dados coletamos</h2>
+    <ul>
+      <li><strong>Cadastro:</strong> nome, e-mail, senha (guardada de forma criptografada) e data de nascimento.</li>
+      <li><strong>Menores de 18 anos:</strong> nome e e-mail do responsável e o registro da autorização dele.</li>
+      <li><strong>Estudo:</strong> lições concluídas, resultados dos quizzes e certificados emitidos.</li>
+      <li><strong>Turmas e contatos:</strong> nome, WhatsApp e a observação que você escrever.</li>
+    </ul>
+    <h2 style="font-size:24px">Para que usamos</h2>
+    <ul>
+      <li>Dar acesso ao curso e salvar seu progresso.</li>
+      <li>Emitir e validar certificados (a página de validação mostra só nome, curso, carga horária e data).</li>
+      <li>Permitir que o responsável acompanhe o progresso do aluno menor de idade.</li>
+      <li>Confirmar inscrições em turmas e responder contatos.</li>
+    </ul>
+    <p>Não vendemos nem compartilhamos seus dados com anunciantes. Os dados ficam armazenados no serviço Supabase, com acesso restrito à administração da EnsinoMeu IA.</p>
+    <h2 style="font-size:24px">Crianças e adolescentes</h2>
+    <p>O cadastro de menores de 18 anos exige a autorização do responsável, informada no próprio cadastro. O curso orienta os alunos a não colocar dados pessoais em ferramentas de inteligência artificial.</p>
+    <h2 style="font-size:24px">Seus direitos</h2>
+    <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, ou do aluno pelo qual é responsável. Escreva para <a id="email-lgpd" href="#"></a>.</p>
+  </div>
+</main>
+<footer id="rodape"></footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => { const a = document.getElementById('email-lgpd'); a.textContent = App.C.email; a.href = 'mailto:' + App.C.email; });
+</script>
+</body>
+</html>

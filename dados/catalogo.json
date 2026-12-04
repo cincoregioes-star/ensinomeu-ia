@@ -1,0 +1,9 @@
+{
+  "cursos": [
+    {"slug": "ia-do-zero", "titulo": "Inteligência Artificial do Zero", "status": "disponivel", "trilha": "Estudante e Dia a Dia", "horas": 20, "resumo": "O curso de entrada: o que é IA, como ela aprende, prompts, segurança e um projeto prático. 6 módulos, 30 lições, 60 questões comentadas e 6 missões."},
+    {"slug": "como-a-ia-funciona", "titulo": "Como a IA Funciona", "status": "em-breve", "trilha": "Estudante", "resumo": "Dados, aprendizado de máquina, algoritmos, redes neurais e justiça dos sistemas."},
+    {"slug": "ia-generativa-e-prompts", "titulo": "IA Generativa e Prompts", "status": "em-breve", "trilha": "Estudante", "resumo": "Texto, imagem e áudio com IA, engenharia de prompts, verificação e portfólio."},
+    {"slug": "ia-aplicada-aos-estudos", "titulo": "IA Aplicada aos Estudos", "status": "em-breve", "trilha": "Estudante", "resumo": "Plano de estudos, tutor com IA, resumos, revisão e simulados, sem colar."},
+    {"slug": "ia-para-pesquisas-e-redacoes", "titulo": "IA para Pesquisas e Redações", "status": "em-breve", "trilha": "Estudante", "resumo": "Fontes, citações, leitura crítica, argumentação e integridade na redação."}
+  ]
+}

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnsinoMeu IA · IA de verdade, explicada do nosso jeito</title>
+<meta name="description" content="Escola de inteligência artificial do Instituto EnsinoMeu, em Beberibe (CE). Curso online IA do Zero e turmas presenciais para adultos. Linguagem simples, ética e certificado com validação.">
+<meta name="theme-color" content="#EC7000">
+<link rel="icon" href="assets/marca/favicon_32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/marca/logo_simplificada_192.png">
+<meta property="og:title" content="EnsinoMeu IA">
+<meta property="og:description" content="IA de verdade, explicada do nosso jeito.">
+<meta property="og:image" content="assets/marca/logo_completa_1200.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<main id="conteudo">
+
+<section class="secao">
+  <div class="container linha-flex" style="gap:40px;align-items:center">
+    <div style="flex:1 1 480px;min-width:0">
+      <span class="etiqueta">Instituto EnsinoMeu · Beberibe (CE)</span>
+      <h1 style="margin-top:16px">IA de verdade, explicada do nosso jeito.</h1>
+      <p style="font-size:20px;color:var(--texto2)">Aprenda a usar a inteligência artificial com segurança e ética: para estudar melhor, resolver a vida e se proteger de golpes. Em linguagem simples, com gente de verdade acompanhando.</p>
+      <div class="linha-flex">
+        <a class="btn btn-prim btn-gde" href="#diagnostico">Descobrir meu nível de IA</a>
+        <a class="btn btn-sec btn-gde" href="curso.html?c=ia-do-zero">Ver o curso IA do Zero</a>
+      </div>
+      <p class="pequeno muted" style="margin-top:14px">As 2 primeiras aulas são grátis · Certificado com código de validação</p>
+    </div>
+    <div style="flex:1 1 360px;min-width:0">
+      <div class="cartao" id="diagnostico" aria-live="polite">
+        <p class="pequeno" style="font-weight:800;color:var(--laranja-esc);margin:0 0 4px" id="diag-passo">DIAGNÓSTICO RÁPIDO · 1 DE 4</p>
+        <h2 style="font-size:23px" id="diag-pergunta">Carregando…</h2>
+        <div id="diag-opcoes"></div>
+        <div class="barra" style="margin-top:8px"><span id="diag-barra" style="width:25%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao branca" id="trilhas">
+  <div class="container">
+    <h2>Escolha sua trilha</h2>
+    <p class="muted" style="font-size:18px">Três caminhos, um para cada momento.</p>
+    <div class="grade">
+      <article class="cartao plano" style="display:flex;flex-direction:column;gap:10px">
+        <span class="etiqueta">ONLINE · 5º ANO AO ENSINO MÉDIO</span>
+        <h3>IA Estudante</h3>
+        <p style="margin:0">Estudar com IA sem colar: entender como a IA funciona, escrever bons pedidos, checar informações e usar com ética.</p>
+        <ul class="lista-check"><li>Curso IA do Zero: 30 lições, 60 questões</li><li>Missões práticas e certificado</li><li>Acompanhamento dos pais pelo painel</li></ul>
+        <a class="btn btn-prim" style="margin-top:auto" href="curso.html?c=ia-do-zero">Começar a trilha</a>
+      </article>
+      <article class="cartao plano" style="display:flex;flex-direction:column;gap:10px">
+        <span class="etiqueta">PRESENCIAL EM BEBERIBE · ADULTOS E 40+</span>
+        <h3>IA no Dia a Dia</h3>
+        <p style="margin:0">4 encontros de 2 horas, até 10 pessoas, cada uma no próprio celular. Começa do zero.</p>
+        <ul class="lista-check"><li>Conversar com a IA e escrever com ela</li><li>Resolver a vida: documentos, contas, viagens</li><li>Golpes com IA: voz clonada e vídeos falsos</li></ul>
+        <a class="btn btn-prim" style="margin-top:auto" href="#turmas">Ver próximas turmas</a>
+      </article>
+      <article class="cartao plano" style="display:flex;flex-direction:column;gap:10px">
+        <span class="etiqueta">PARA ESCOLAS PARTICULARES</span>
+        <h3>IA na Escola</h3>
+        <p style="margin:0">A trilha Estudante pronta para a sua escola, com acompanhamento e certificado.</p>
+        <ul class="lista-check"><li>Licença por aluno ou por turma</li><li>Oficina presencial opcional</li><li>Gincana "Copa da IA" com quiz de botão</li></ul>
+        <a class="btn btn-sec" style="margin-top:auto" href="#escolas">Falar com a gente</a>
+      </article>
+    </div>
+
+    <h3 style="margin-top:40px">Catálogo</h3>
+    <div class="grade" id="catalogo"></div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <h2>Como funciona</h2>
+    <div class="grade">
+      <div class="cartao plano"><p class="titulo" style="font-size:30px;color:var(--laranja-esc);margin:0">1</p><h3>Faça o diagnóstico</h3><p style="margin:0">4 perguntas indicam a trilha certa.</p></div>
+      <div class="cartao plano"><p class="titulo" style="font-size:30px;color:var(--laranja-esc);margin:0">2</p><h3>Teste 2 aulas grátis</h3><p style="margin:0">Sem cartão. Crie a conta e seu progresso fica salvo.</p></div>
+      <div class="cartao plano"><p class="titulo" style="font-size:30px;color:var(--laranja-esc);margin:0">3</p><h3>Aprenda praticando</h3><p style="margin:0">Lições curtas, missões e um quiz no fim de cada módulo.</p></div>
+      <div class="cartao plano"><p class="titulo" style="font-size:30px;color:var(--laranja-esc);margin:0">4</p><h3>Receba o certificado</h3><p style="margin:0">Com código que qualquer pessoa pode conferir no site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao areia" id="turmas">
+  <div class="container linha-flex" style="gap:32px;align-items:flex-start">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2>Turmas presenciais em Beberibe</h2>
+      <p style="font-size:18px">Aulas com o Victor, certificado em Educação Digital, e material do Prof. Carlos Tavares. Leve seu celular: a gente começa do zero.</p>
+      <p class="muted">Valor: <strong id="preco-turma"></strong>.</p>
+      <div id="lista-turmas" aria-live="polite"><p class="muted">Carregando turmas…</p></div>
+    </div>
+    <div style="flex:1 1 380px;min-width:0">
+      <form class="cartao" id="form-inscricao">
+        <h3>Reservar vaga</h3>
+        <div class="campo"><label for="i-turma">Turma</label><select id="i-turma" required></select></div>
+        <div class="campo"><label for="i-nome">Seu nome</label><input id="i-nome" type="text" required minlength="2" maxlength="120" autocomplete="name"></div>
+        <div class="campo"><label for="i-whats">WhatsApp com DDD</label><input id="i-whats" type="tel" required minlength="8" maxlength="30" autocomplete="tel" placeholder="(85) 9 9999-9999"></div>
+        <div class="campo"><label for="i-obs">Alguma observação? (opcional)</label><textarea id="i-obs" maxlength="500" placeholder="Ex.: vou com minha mãe; preciso de letra grande"></textarea></div>
+        <button class="btn btn-prim" type="submit">Quero minha vaga</button>
+        <p class="pequeno muted" style="margin-top:10px">Entraremos em contato pelo WhatsApp para confirmar. Seus dados são usados só para isso.</p>
+        <div id="i-aviso" class="oculto" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="pais">
+  <div class="container linha-flex" style="gap:24px;align-items:stretch">
+    <div class="cartao" style="flex:1 1 440px;min-width:0">
+      <h2 style="font-size:28px">Para pais e responsáveis</h2>
+      <ul class="lista-check">
+        <li>Entre com o e-mail que seu filho informou no cadastro e veja o progresso dele</li>
+        <li>Lições, quizzes e certificados em um só lugar</li>
+        <li>IA para aprender, nunca para colar</li>
+        <li>Cadastro de menores de 18 anos só com autorização do responsável (LGPD)</li>
+      </ul>
+      <a class="btn btn-sec" href="entrar.html?modo=cadastro&amp;perfil=responsavel">Criar conta de responsável</a>
+    </div>
+    <form class="cartao" style="flex:1 1 380px;min-width:0;background:var(--marrom);color:var(--creme)" action="certificado.html" method="get">
+      <h2 style="font-size:28px">Validar certificado</h2>
+      <p>Digite o código impresso no certificado para conferir se ele é verdadeiro.</p>
+      <label for="codigo">Código de validação</label>
+      <div class="linha-flex"><input id="codigo" name="c" type="text" required placeholder="Ex.: EMIA-2027-AB12CD" style="flex:1 1 200px"><button class="btn btn-prim" type="submit">Validar</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="secao branca" id="planos">
+  <div class="container">
+    <h2>Planos</h2>
+    <p class="muted" style="font-size:18px">Preços claros, sem contagem regressiva e sem pegadinha.</p>
+    <div class="grade">
+      <div class="cartao plano"><h3>Grátis</h3><p class="titulo" style="font-size:32px;font-weight:800">R$ 0</p><p style="margin:0">Diagnóstico e as 2 primeiras lições do curso IA do Zero.</p></div>
+      <div class="cartao plano destaque"><span class="etiqueta laranja">MAIS ESCOLHIDO</span><h3 style="margin-top:10px">IA Estudante</h3><p class="titulo" style="font-size:32px;font-weight:800" id="preco-mensal"></p><p class="muted" id="preco-anual"></p><p style="margin:0">Curso completo, 60 questões, missões, certificado e acompanhamento dos pais.</p></div>
+      <div class="cartao plano"><h3>Turma Dia a Dia</h3><p class="titulo" style="font-size:32px;font-weight:800" id="preco-turma2"></p><p class="muted" id="preco-piloto"></p><p style="margin:0">4 encontros presenciais, material impresso e certificado.</p></div>
+      <div class="cartao plano"><h3>IA na Escola</h3><p class="titulo" style="font-size:26px;font-weight:800" id="preco-escola"></p><p style="margin:0">Trilha Estudante para turmas inteiras, com oficina opcional.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="escolas">
+  <div class="container estreito">
+    <form class="cartao" id="form-escola">
+      <h2 style="font-size:28px">Escolas e parcerias</h2>
+      <p class="muted">Quer levar a EnsinoMeu IA para a sua escola? Deixe seu contato.</p>
+      <div class="grade" style="gap:12px">
+        <div class="campo"><label for="e-nome">Seu nome</label><input id="e-nome" type="text" required minlength="2" maxlength="120"></div>
+        <div class="campo"><label for="e-escola">Escola</label><input id="e-escola" type="text" maxlength="160"></div>
+        <div class="campo"><label for="e-whats">WhatsApp</label><input id="e-whats" type="tel" maxlength="30"></div>
+        <div class="campo"><label for="e-email">E-mail</label><input id="e-email" type="email" maxlength="160"></div>
+      </div>
+      <div class="campo"><label for="e-msg">Mensagem</label><textarea id="e-msg" maxlength="1000"></textarea></div>
+      <button class="btn btn-prim" type="submit">Enviar contato</button>
+      <div id="e-aviso" class="oculto" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="secao branca">
+  <div class="container estreito">
+    <h2>Perguntas frequentes</h2>
+    <details class="modulo"><summary>Preciso saber alguma coisa de informática?</summary><p style="padding:0 18px 16px;margin:0">Não. A trilha Dia a Dia começa do zero, no seu próprio celular. O curso online também começa pelo básico.</p></details>
+    <details class="modulo"><summary>A IA não vai fazer meu filho colar?</summary><p style="padding:0 18px 16px;margin:0">Nosso foco é o contrário: usar a IA para entender melhor, com regras claras de ética, checagem de fontes e autoria.</p></details>
+    <details class="modulo"><summary>Preciso pagar alguma ferramenta de IA?</summary><p style="padding:0 18px 16px;margin:0">Não. O curso não exige assinatura de nenhuma ferramenta de IA.</p></details>
+    <details class="modulo"><summary>O certificado vale para quê?</summary><p style="padding:0 18px 16px;margin:0">É um certificado de curso livre, com código de validação, que comprova a carga horária e o conteúdo estudado. Não é diploma de curso técnico ou superior.</p></details>
+    <details class="modulo"><summary>Menores de idade podem se cadastrar?</summary><p style="padding:0 18px 16px;margin:0">Sim, com o nome e o e-mail do responsável e a autorização dele no cadastro. O responsável pode acompanhar o progresso pelo painel.</p></details>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded', async () => {
+  const { sb, C, esc, $, aviso } = App;
+
+  // Preços vindos da configuração
+  $('#preco-turma').textContent = C.precos.turma + ' por pessoa (' + C.precos.turmaPiloto + ')';
+  $('#preco-mensal').textContent = C.precos.estudanteMensal;
+  $('#preco-anual').textContent = 'ou ' + C.precos.estudanteAnual;
+  $('#preco-turma2').textContent = C.precos.turma;
+  $('#preco-piloto').textContent = C.precos.turmaPiloto;
+  $('#preco-escola').textContent = C.precos.escola;
+
+  // Catálogo
+  try {
+    const cat = await (await fetch('dados/catalogo.json')).json();
+    $('#catalogo').innerHTML = cat.cursos.map((c) => `
+      <article class="cartao plano" style="display:flex;flex-direction:column;gap:8px">
+        <span class="etiqueta ${c.status === 'disponivel' ? 'verde' : 'cinza'}">${c.status === 'disponivel' ? 'DISPONÍVEL' : 'EM BREVE'}</span>
+        <h3 style="margin:4px 0 0">${esc(c.titulo)}</h3>
+        <p class="muted" style="margin:0">${esc(c.resumo)}</p>
+        ${c.status === 'disponivel' ? `<a class="btn btn-prim" style="margin-top:auto" href="curso.html?c=${esc(c.slug)}">Ver curso</a>` : ''}
+      </article>`).join('');
+  } catch (e) { $('#catalogo').textContent = 'Não foi possível carregar o catálogo.'; }
+
+  // Diagnóstico
+  const perguntas = [
+    { p: 'Quem é você?', o: [['Estudante do 5º ao 9º ano', 'est'], ['Estudante do ensino médio', 'est'], ['Adulto que quer aprender', 'adu'], ['Pai, mãe ou responsável', 'pai'], ['Professor ou escola', 'esc']] },
+    { p: 'Você já pediu ajuda a uma IA, como o ChatGPT ou o Gemini?', o: [['Nunca usei', 0], ['Já usei algumas vezes', 1], ['Uso toda semana', 2]] },
+    { p: 'Como você prefere aprender?', o: [['Presencial, com alguém do lado', 'pres'], ['Online, no meu ritmo', 'onl'], ['Tanto faz', 'tf']] },
+    { p: 'O que você mais quer com a IA?', o: [['Estudar melhor', 'estudar'], ['Resolver coisas do dia a dia', 'dia'], ['Me proteger de golpes', 'golpe'], ['Usar no trabalho ou na sala de aula', 'trab']] }
+  ];
+  const resp = [];
+  function mostrar(i) {
+    if (i >= perguntas.length) return resultado();
+    $('#diag-passo').textContent = 'DIAGNÓSTICO RÁPIDO · ' + (i + 1) + ' DE ' + perguntas.length;
+    $('#diag-pergunta').textContent = perguntas[i].p;
+    $('#diag-barra').style.width = ((i + 1) / perguntas.length * 100) + '%';
+    const box = $('#diag-opcoes'); box.innerHTML = '';
+    perguntas[i].o.forEach(([t, v]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'opcao'; b.textContent = t;
+      b.addEventListener('click', () => { resp[i] = v; mostrar(i + 1); });
+      box.append(b);
+    });
+  }
+  function resultado() {
+    const [quem, nivel, modo, alvo] = resp;
+    const nomeNivel = ['iniciante', 'em desenvolvimento', 'praticante'][nivel];
+    let titulo, texto, link, botao;
+    if (quem === 'esc') { titulo = 'IA na Escola'; texto = 'Podemos levar a trilha Estudante e uma oficina presencial para a sua escola.'; link = '#escolas'; botao = 'Falar com a gente'; }
+    else if (quem === 'adu' && (modo === 'pres' || nivel === 0 || alvo === 'golpe' || alvo === 'dia')) { titulo = 'IA no Dia a Dia (presencial)'; texto = 'Uma turma pequena em Beberibe, começando do zero no seu celular.'; link = '#turmas'; botao = 'Ver turmas'; }
+    else if (quem === 'pai') { titulo = 'Curso IA do Zero para seu filho'; texto = 'Ele estuda online e você acompanha o progresso pelo painel do responsável.'; link = 'curso.html?c=ia-do-zero'; botao = 'Conhecer o curso'; }
+    else { titulo = 'Curso IA do Zero'; texto = 'Comece pelas 2 lições grátis e avance no seu ritmo.'; link = 'curso.html?c=ia-do-zero'; botao = 'Começar agora'; }
+    $('#diag-passo').textContent = 'SEU RESULTADO';
+    $('#diag-pergunta').textContent = 'Seu nível: ' + nomeNivel;
+    $('#diag-opcoes').innerHTML = `<p>Indicamos: <strong>${esc(titulo)}</strong>. ${esc(texto)}</p>
+      <div class="linha-flex"><a class="btn btn-prim" href="${link}">${esc(botao)}</a><button class="btn btn-sec" type="button" id="diag-refazer">Refazer</button></div>`;
+    $('#diag-refazer').addEventListener('click', () => { resp.length = 0; mostrar(0); });
+  }
+  mostrar(0);
+
+  // Turmas
+  const { data: turmas, error } = await sb.from('turmas').select('*').eq('ativa', true).order('id');
+  const lista = $('#lista-turmas'), sel = $('#i-turma');
+  if (error || !turmas || !turmas.length) {
+    lista.innerHTML = '<p class="muted">Novas turmas em breve. Deixe seu nome abaixo que avisamos você.</p>';
+    sel.innerHTML = '<option value="">Próxima turma (me avise)</option>';
+  } else {
+    lista.innerHTML = turmas.map((t) => `
+      <div class="cartao plano" style="background:#fff;margin-bottom:12px;padding:18px">
+        <p style="margin:0;font-weight:800;font-size:18px">${esc(t.titulo)}</p>
+        <p style="margin:4px 0 0">${esc(t.datas)} · ${esc(t.horario)}</p>
+        <p class="muted" style="margin:2px 0 0">${esc(t.local)} · ${esc(t.vagas)} vagas</p>
+      </div>`).join('');
+    sel.innerHTML = turmas.map((t) => `<option value="${t.id}">${esc(t.titulo)} · ${esc(t.horario)}</option>`).join('') + '<option value="">Outra data (me avise)</option>';
+  }
+  $('#form-inscricao').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = ev.submitter; btn.disabled = true;
+    const r = await sb.from('inscricoes').insert({
+      turma_id: sel.value ? Number(sel.value) : null,
+      nome: $('#i-nome').value.trim(), whatsapp: $('#i-whats').value.trim(), observacao: $('#i-obs').value.trim() || null
+    });
+    btn.disabled = false;
+    if (r.error) return aviso($('#i-aviso'), 'Não foi possível enviar agora. Tente de novo em instantes.', 'erro');
+    ev.target.reset();
+    aviso($('#i-aviso'), 'Pronto! Sua reserva foi recebida. Vamos chamar você no WhatsApp para confirmar.', 'ok');
+  });
+
+  $('#form-escola').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = ev.submitter; btn.disabled = true;
+    const r = await sb.from('contatos').insert({
+      nome: $('#e-nome').value.trim(), escola: $('#e-escola').value.trim() || null, whatsapp: $('#e-whats').value.trim() || null,
+      email: $('#e-email').value.trim() || null, mensagem: $('#e-msg').value.trim() || null
+    });
+    btn.disabled = false;
+    if (r.error) return aviso($('#e-aviso'), 'Não foi possível enviar agora. Tente de novo em instantes.', 'erro');
+    ev.target.reset();
+    aviso($('#e-aviso'), 'Obrigado! Recebemos seu contato e responderemos em breve.', 'ok');
+  });
+});
+</script>
+</body>
+</html>
